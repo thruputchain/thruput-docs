@@ -81,7 +81,7 @@ description: Wallet provider wire methods, data formats, validation rules, and S
 | Advertisement | Providers implementing `getCapabilities` must include that exact name in top-level `supportedMethods`, separate from `info` and `WalletSession` |
 | Unknown advertised method | Ignore the name; it does not invalidate the provider |
 | Unadvertised capability method | Clients must not probe it; the SDK reports unsupported batching without making that request |
-| Response shape | Exactly `{ account, networkHash, atomicBatch: { maxCalls: number } \| null }` |
+| Response shape | Exactly `{ account, networkHash, atomicBatch: { maxCalls: number } \| null, tokenAuthorization: boolean }` |
 | Scope | Response account and network must match the request's canonical account and network; provider verifies current origin/account authorization and network |
 | Side effects | Capability queries must not prompt, grant access, sign, or broadcast |
 | Unsupported batching | `atomicBatch: null`, no advertisement, or an advertised capability request returning `4200` |
@@ -91,6 +91,8 @@ description: Wallet provider wire methods, data formats, validation rules, and S
 | Queued work | A successful batch that enqueues work does not establish the outcome of later processing |
 | Session changes | Discard capability state when the account/network session changes; check support again before batch preparation |
 | Approval | Use the existing `signTransaction` and `submitTransaction` requests; one approval covers only that exact batch transaction |
+| Token authorization | `tokenAuthorization: true` means the provider can review all requested mints, nested grants, and each call's token references in a DefaultWallet transaction. This applies to single calls and batches. |
+| Token review | Identify the DefaultWallet on the selected network before interpreting its calldata. Present grants and forwarding from the exact transaction to sign. Refuse signing if the complete request cannot be shown. Returned references describe what the transaction requests. Their actual values depend on execution. |
 | Persistence and recovery | Save signed bytes, hash, account, and network before submission; inspect the original hash after uncertainty |
 | Fallback | Never split a rejected or uncertain batch into individual transactions |
 | Application usage | [Execute multiple calls](/typescript/transactions/#execute-multiple-calls) |
@@ -183,10 +185,10 @@ description: Wallet provider wire methods, data formats, validation rules, and S
 | API | Result / behavior |
 | --- | --- |
 | `createProviderWalletClient({ client, provider, account, networkHash })` | Synchronous separate binding for an authorized wire account; does not connect or mutate client |
-| `getCapabilities()` | Fresh account/network capabilities when advertised; absence or `4200` means unsupported batching |
+| `getCapabilities()` | Fresh account and network capabilities. Absence or `4200` means batching and token approval are unavailable. |
 | `prepareExecution(request)` | Unsigned DefaultWallet transaction with nonce, expiry, and size handling |
 | `prepareBatchExecution(request)` | Unsigned DefaultWallet transaction containing ordered `invocations`; snapshots inputs before async work and validates fresh capability limits |
-| `signTransaction(transaction)` | Verified approval; never broadcasts |
+| `signTransaction(transaction)` | Verified approval without broadcasting. Requires fresh token approval support for token-bearing DefaultWallet transactions. |
 | `submitTransaction(signed)` | Consumes latest approval once, including on failure; verifies response hash |
 | `executeAndWait(request, controls)` | Prepare, sign, save through `onSigned`, submit, and observe successful execution |
 | `executeCallsAndWait(request, controls)` | Atomic typed calls and ordered decoded results |

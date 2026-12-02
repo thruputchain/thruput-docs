@@ -95,6 +95,46 @@ If batching is unsupported, offer a single-call action only when it meets the us
 
 A batch that enqueues requests commits their acceptance, not their later execution. Track the resulting request IDs and outcomes as described in [Build an AMM](/guides/build-an-amm/#understand-acceptance-and-execution).
 
+## Compose authorization grants
+
+Place `mintToken(consumer, payload)` in a typed call's `SignedToken` argument.
+DefaultWallet mints the capability and forwards it to that call. Specify the
+consumer and payload explicitly. If the payload has a signed-token field, put
+another mint descriptor in that field to give the grant a child.
+
+A SignedOp verifier can mint a permit from an operation the owner signed. To
+spend it in the same transaction, pass the verifier call's token output to the
+token contract.
+
+```ts
+import { gasAmount, returnedToken } from "@thruputchain/client";
+import { ERC20Permit, SignedOp } from "@thruputchain/client/contracts";
+
+const verify = SignedOp.v0_1.executeSignedOp.call({
+  address: verifier,
+  gasLimit: gasAmount(2_000_000n),
+  args: signedOperation,
+});
+const spend = ERC20Permit.v0_1.transferFromSigned.call({
+  address: token,
+  gasLimit: gasAmount(500_000n),
+  args: { grant: returnedToken(verify), receiver, amount },
+});
+await wallet.executeCallsAndWait({
+  calls: [verify, spend],
+  gasLimit: gasAmount(4_000_000n),
+}, { onSigned });
+```
+
+`returnedToken` references an earlier call in this batch. The actual
+capability exists only during execution. A decoded `signedToken()` result
+represents the ABI position. Contracts validate the minter and payload when
+they consume the grant.
+
+Provider-backed wallets must report `tokenAuthorization: true` before the
+SDK requests approval. With a signer-backed wallet, omit the provider
+options from the example.
+
 ## Set gas and funding
 
 Each child call has a budget; the root needs enough gas for the wallet wrapper and its child calls. The numbers above are example transfer budgets, not universal defaults. `walletGasLimit(invocations, overhead)` sums invocation budgets and an overhead that you have measured for your workload. For typed calls, pass each call's `invocation` field.
