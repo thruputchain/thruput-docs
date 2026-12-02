@@ -82,6 +82,18 @@ description: Macro targets, parameters, generated APIs, and constraints for the 
 | Trait implementation method | Exported |
 | Storage receiver | Uses generated storage handles; see [Methods and interfaces](/contracts/methods/) |
 
+### `returns` on trait implementation methods
+
+| Item | Behavior |
+| --- | --- |
+| Syntax | `#[contract(returns = Signed<T>)]` on a method of a `#[contract] impl Trait for Type` |
+| Effect | The contract's spec records `Signed<T>` as the method's return type, and includes `T` |
+| Requires | The trait method returns `Signed<Opaque>`, and the type is `Signed<T>` with a payload type; otherwise the build fails |
+| Rust signature | Unchanged: the method still returns `Signed<Opaque>` |
+| Elsewhere | Rejected on trait declarations and inherent methods, whose signatures are the recorded return type |
+
+Use it when an implementation always mints one payload type. See [Signed Operations](/contracts/authorization/#signed-operations).
+
 ## `#[contract_exception]`
 
 | Property | Value |

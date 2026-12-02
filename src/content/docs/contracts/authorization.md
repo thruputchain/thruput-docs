@@ -288,6 +288,42 @@ pub fn execute_swap(intent: Signed<DexIntent>) {
 
 The outer token might be consumed only by the DEX. The nested transfer token might be consumed only by the token contract. Attribution stays with the original minter through the chain.
 
+## Signed Operations
+
+A signed operation lets an owner authorize an action with an off-chain signature, like an ERC-2612 permit. Anyone submits it. A contract that implements the standard [`SignedOp`](https://docs.rs/thruput-signed-op-if/latest/thruput_signed_op_if/trait.SignedOp.html) interface checks the signature in `execute_signed_op`, consumes the operation's nonce, and mints one auth token for what the operation allows. The caller forwards that token to its consumer in the same transaction.
+
+`SignedOp` is shared by every implementation, so its signature uses opaque types: the signed body arrives as bytes in `Operation`, and the call returns `Signed<Opaque>`. Neither type is in the contract spec unless the implementation declares it:
+
+```rust
+use thruput_sdk::*;
+
+/// The body that the owner signs.
+#[contract_type(export)]
+pub struct Grant {
+    pub amount: u64,
+}
+
+#[contract]
+impl SignedOp for GrantWallet {
+    #[contract(returns = Signed<u64>)]
+    fn execute_signed_op(
+        &mut self,
+        op: Operation,
+        signature: &Ed25519Signature,
+    ) -> Signed<Opaque> {
+        let grant: Grant = self.replay.consume(&op, signature, &self.owner.get());
+        // Mint a token whose payload is `grant.amount`.
+    }
+}
+```
+
+- `#[contract_type(export)]` puts the request type in the spec, so a client can encode and sign it. Without it, no signature names the type.
+- `#[contract(returns = Signed<T>)]` records the payload type `T` of the token in this contract's spec. The Rust signature stays `Signed<Opaque>`. The contract must mint a token with that payload; the build does not check the method body.
+
+In TypeScript, sign the body with `defineSignedOperation`, naming the exported type with `typeName`. A call built from the contract's generated binding then returns a typed token reference: `returnedToken(call)` fits only an argument of that payload type. A call built from the standard `SignedOp` binding stays unchecked.
+
+An implementation that mints more than one payload type, for example a wallet that grants either a permit or a delete, cannot record one type. Its calls keep `Signed<Opaque>`, and their returned tokens stay unchecked in the client.
+
 ## Limits
 
 The protocol caps an auth-token payload at 256 bytes and child nodes per token at 4. Network parameters cap tree depth (`max_auth_token_depth`, default 4) and token ids per `Invoke` or `Return` list (`max_auth_tokens`, default 64). `MintAuthToken` rejects malformed token nodes, expired-at-mint tokens, and tokens that would exceed runtime caps. `ConsumeAuthToken` rejects tokens not owned by the current frame, expired tokens, and already-consumed handles.
