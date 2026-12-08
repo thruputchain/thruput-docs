@@ -37,5 +37,6 @@ export const legacyDocsRoutes = {
   'tools/typescript-bindings': 'typescript/bindings',
   'tools/wallet-integration': 'typescript/wallet-integration',
   'tools/typescript-sdk': 'typescript/reference/sdk',
+  'tools/wallet-extension': 'tools/wallet',
   'tools/wallet-provider': 'typescript/reference/wallet-provider',
 };

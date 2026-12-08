@@ -108,7 +108,7 @@ export const sections: DocumentationSection[] = [
   },
   {
     id: 'tools', label: 'Tools', href: '/tools/faucet/',
-    items: ['tools/faucet', 'tools/block-explorer', 'tools/wallet-extension'],
+    items: ['tools/faucet', 'tools/block-explorer', 'tools/wallet'],
   },
   {
     id: 'reference', label: 'Reference', href: '/reference/json-rpc-api/',

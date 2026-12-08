@@ -5,7 +5,7 @@ description: Discover browser wallets, connect an account on the intended networ
 
 A browser wallet provider owns account access and transaction approval. Your application receives authorized account information and requests signatures without handling the user's private key.
 
-For installation and test funds, follow [Wallet Extension](/tools/wallet-extension/).
+For installation and test funds, follow [Thruput Wallet](/tools/wallet/).
 
 ## Choose the Integration
 
