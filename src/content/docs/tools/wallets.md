@@ -11,7 +11,7 @@ The [Thruput Wallet](https://github.com/thruputchain/thruput-wallet) is the dedi
 
 ## Thruput Varial
 
-[Thruput Varial](https://github.com/thruputchain/thruput-varial) is a fork of the Varial wallet extension. It supports Stellar Testnet and Thruput Futurenet only. Use it for development only. To use Thruput, turn on **Thruput mode** in **Settings** > **General**. Download it from the [latest release](https://github.com/thruputchain/thruput-varial/releases/latest).
+[Thruput Varial](https://github.com/thruputchain/thruput-varial) is a fork of the Varial wallet extension. It does not support Stellar Mainnet. Use it for development only. To use Thruput, turn on **Thruput mode** in **Settings** > **General**. Download it from the [latest release](https://github.com/thruputchain/thruput-varial/releases/latest).
 
 ## Install with Load unpacked
 
