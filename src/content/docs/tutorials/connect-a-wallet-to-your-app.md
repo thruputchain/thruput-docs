@@ -11,7 +11,7 @@ The display, contract, public client, and transaction-status component stay the 
 
 ## Prepare the wallet
 
-Install the [Thruput Wallet](/tools/wallet/) and select the app's network. Request native test tokens for that wallet's account; it is independent of the server's development signer.
+Install a [wallet](/tools/wallets/) and select the app's network. Request native test tokens for that wallet's account; it is independent of the server's development signer.
 
 `WalletProvider` is already mounted from part 3. It discovers providers without requesting permission.
 

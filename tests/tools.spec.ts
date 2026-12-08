@@ -5,13 +5,13 @@ const origin = 'http://127.0.0.1:4322';
 for (const width of [375, 1280]) {
   test(`Tools has three entries and wallet screenshots load at ${width}px`, async ({ page }, info) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto(origin + '/docs/tools/wallet-extension/');
+    await page.goto(origin + '/docs/tools/wallets/');
     const tools = page.locator('.sidebar .top-level > li > details').filter({
       has: page.locator('summary .large', { hasText: /^Tools$/ }),
     });
-    await expect(tools.locator('a')).toHaveText(['Faucet', 'Explorer', 'Wallet Extension']);
-    await expect(tools.locator('a[aria-current="page"]')).toHaveAttribute('href', '/docs/tools/wallet-extension/');
-    await expect(page.locator('main h1')).toHaveText('Wallet Extension');
+    await expect(tools.locator('a')).toHaveText(['Faucet', 'Explorer', 'Wallets']);
+    await expect(tools.locator('a[aria-current="page"]')).toHaveAttribute('href', '/docs/tools/wallets/');
+    await expect(page.locator('main h1')).toHaveText('Wallets');
     const images = page.locator('.sl-markdown-content img');
     await expect(images).toHaveCount(1);
     for (const image of await images.all()) {
@@ -23,15 +23,19 @@ for (const width of [375, 1280]) {
       expect(box!.x + box!.width).toBeLessThanOrEqual(width);
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    await page.screenshot({ path: info.outputPath('wallet-extension.png'), fullPage: true });
+    await page.screenshot({ path: info.outputPath('wallets.png'), fullPage: true });
   });
 }
 
-test('wallet links point to Freighter builds and Markdown exports retain the Chrome screenshot', async ({ page, request }) => {
-  await page.goto(origin + '/docs/tools/wallet-extension/');
-  await expect(page.getByRole('link', { name: 'Thruput Freighter', exact: true })).toHaveAttribute('href', 'https://github.com/thruputchain/freighter');
-  await expect(page.getByRole('link', { name: 'successful Run Tests builds', exact: true })).toHaveAttribute('href', 'https://github.com/thruputchain/freighter/actions/workflows/runTests.yml?query=is%3Asuccess');
-  const markdown = await request.get(origin + '/markdown/pages/tools/wallet-extension.md');
+test('wallet links point to the wallet releases and Markdown exports retain the Chrome screenshot', async ({ page, request }) => {
+  await page.goto(origin + '/docs/tools/wallets/');
+  await expect(page.locator('.sl-markdown-content p').getByRole('link', { name: 'Thruput Wallet', exact: true })).toHaveAttribute('href', 'https://github.com/thruputchain/thruput-wallet');
+  await expect(page.locator('.sl-markdown-content p').getByRole('link', { name: 'Thruput Varial', exact: true })).toHaveAttribute('href', 'https://github.com/thruputchain/thruput-varial');
+  await expect(page.locator('a[href="https://github.com/thruputchain/thruput-wallet/releases/latest"]')).toHaveCount(1);
+  await expect(page.locator('a[href="https://github.com/thruputchain/thruput-varial/releases/latest"]')).toHaveCount(1);
+  const legacy = await request.get(origin + '/docs/tools/wallet-extension/');
+  expect(await legacy.text()).toContain('url=/docs/tools/wallets/');
+  const markdown = await request.get(origin + '/markdown/pages/tools/wallets.md');
   expect(markdown.ok()).toBe(true);
   const content = await markdown.text();
   expect(content).not.toMatch(/wallet-create|wallet-devnet|thruput-wallet\.zip/);

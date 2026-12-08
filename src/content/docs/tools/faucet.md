@@ -7,8 +7,6 @@ description: Request native test tokens for a Futurenet wallet and check the fun
 
 Use the [hosted faucet](https://faucet.thruput.network) to fund a Futurenet wallet or contract address with native test tokens. Paste your wallet address and click **Request airdrop**.
 
-The [Thruput Wallet](/tools/wallet/) can also request test tokens: select **Get test tokens**.
-
 ## CLI
 
 With a Futurenet wallet already configured:

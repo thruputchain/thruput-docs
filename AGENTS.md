@@ -75,7 +75,7 @@ Other repos:
 - TypeScript protocol bindings: `../thruput-protocol-ts/`
 - TypeScript client/SDK: `../thruput-sdk-ts/`
 - Examples: `../thruput-examples/`
-- Reference wallet: `../freighter/`
+- Wallets: `../thruput-wallet/` (Thruput Wallet) and `../thruput-varial/` (Thruput Varial)
 
 Some sibling repos may not be cloned locally. Locate the matching repository or release source rather than guessing API behavior. For packages not listed here, follow their package metadata and source links.
 
