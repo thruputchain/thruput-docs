@@ -15,4 +15,4 @@ For the full contract-to-application journey, follow the [counter tutorials](/tu
 
 ## More examples
 
-The examples repository has more contracts and apps, each with its own README. [contracts/README.md](https://github.com/thruputchain/thruput-examples/tree/main/contracts) lists the contracts in learning order, and [apps/README.md](https://github.com/thruputchain/thruput-examples/tree/main/apps) lists five teaching apps. To try the apps without a local setup, open [examples.thruput.network](https://examples.thruput.network/). They run on Futurenet.
+The examples repository has more contracts and apps, each with its own README. The [contracts list](https://github.com/thruputchain/thruput-examples/blob/main/contracts/README.md) is in learning order, and the [apps list](https://github.com/thruputchain/thruput-examples/blob/main/apps/README.md) describes five teaching apps. To try the apps without a local setup, open [examples.thruput.network](https://examples.thruput.network/). They run on Futurenet.

@@ -14,4 +14,4 @@ One contract and one application across four parts:
 3. [React](/tutorials/build-a-counter-with-react/): build a working counter interface with development signing and receipt tracking.
 4. [Connect a wallet](/tutorials/connect-a-wallet-to-your-app/): switch to wallet-approved updates and return to development signing on explicit disconnect.
 
-Follow the four parts in order, using your own contract and deployment throughout. For a larger wallet app, see the [Voting app](https://github.com/thruputchain/thruput-examples/tree/main/apps/voting) in the examples repository.
+Follow the four parts in order, using your own contract and deployment throughout.
