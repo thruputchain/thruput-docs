@@ -10,6 +10,8 @@ import docsRedirects from "./scripts/docs-redirects.mjs";
 export default defineConfig({
   site: "https://www.thruput.network",
   compressHTML: true,
+  // The site styles were written for the `:where()` scoping that Starlight used before 0.43.
+  scopedStyleStrategy: "where",
   markdown: { processor: unified({ remarkPlugins: [remarkDocsRoutes] }) },
 
   integrations: [
