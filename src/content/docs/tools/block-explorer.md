@@ -8,7 +8,7 @@ Use the [Futurenet explorer](https://explorer.thruput.network/) to look up block
 ## Look Up a Transaction or Address
 
 1. Open the [Futurenet explorer](https://explorer.thruput.network/).
-2. Paste a transaction hash, an address, or a block height into the search field. An address can be base58 or Z StrKey.
+2. Paste a transaction hash, an address, or a block height into the search field. An address can be base58 or a `Z` StrKey.
 3. Select **Search**.
 
 The home page lists recent blocks and recent transactions. Select one to inspect it, or follow an address link to view that address.
@@ -32,7 +32,7 @@ The block page shows the block header and the transactions in the block. The lis
 
 ### Addresses and Tokens
 
-The address page shows the native-token balance. For non-token addresses, it also shows recent transactions and sent or received native-token transfers. Recognized token contracts show token metadata and token transfer history. Other contracts can show their emitted events. A deployed contract also shows its [contract spec](/reference/contract-spec/): its methods, events, and types.
+The address page shows the native-token balance. For non-token addresses, it also shows recent transactions and sent or received native-token transfers. Recognized token contracts show token metadata and token transfer history. Other contracts can show their emitted events. A deployed contract with an embedded spec also shows its [contract spec](/reference/contract-spec/): its methods, events, and types.
 
 Address transaction history combines transactions whose root invocation targets the address with native-token transfer activity. It does not cover every nested invocation or every token transfer involving the address.
 
