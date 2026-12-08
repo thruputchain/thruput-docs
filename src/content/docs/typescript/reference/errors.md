@@ -189,7 +189,7 @@ Value from a newer server. **Context:** `value`, an `UnsupportedRpcValue`.
 
 ### `networkMismatch`
 
-Endpoint network does not match the cluster descriptor. **Context:** `cluster`, `actual`.
+`assertNetworkMatchesCluster` received another network than the cluster descriptor names. **Context:** `cluster`, `actual`. A client created from a cluster reports another network as `rpcIncompatible` with `kind: "network"`.
 
 ## Contract Codes
 

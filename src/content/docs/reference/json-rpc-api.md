@@ -498,7 +498,7 @@ A request that runs past its deadline returns `-32051`, and its outcome may be u
 | `faucet_requestAirdrop` | Hosted faucet, or local node funding |
 | `dev_fundAccount` | Local node funding |
 | `dev_getPendingTransactionCount` | Local node only |
-| `dev_produceBlock`, `dev_produceBlocks`, `dev_setNextBlockTimepoint`, `dev_increaseTime`, `dev_setBlockDriver` | Local node only |
+| `dev_produceBlock`, `dev_produceBlocks`, `dev_setNextBlockTimepoint`, `dev_increaseTime`, `dev_setBlockTimeStep`, `dev_setBlockDriver` | Local node only |
 
 A configured backend that is down returns a backend error. It does not remove the method.
 
