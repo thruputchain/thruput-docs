@@ -141,7 +141,7 @@ npm run build
 
 **Checkpoint:** a small, complete app built without a repository clone. Its default signer is convenient for development, and connected users can approve their own transactions.
 
-You can also explore the [full counter example on GitHub](https://github.com/thruputchain/thruput-examples/tree/main/apps/counter).
+For a larger wallet app, see the [Voting app on GitHub](https://github.com/thruputchain/thruput-examples/tree/main/apps/voting). It signs each transaction with a browser wallet and recovers a pending transaction after a reload.
 
 ## Work with an agent
 

@@ -77,7 +77,7 @@ Read the `mint`, `burn`, `clawback`, and `adjust_allowance` implementations:
 - `delete_allowance` deletes an allowance. `delete_balance` requires a zero balance before it deletes its row.
 - Only the two delete paths are exclusive. Each requests sole write access to its entry for the block. Other balance and allowance writes are not exclusive.
 
-The metadata feature adds name, symbol, and decimals. The permit feature adds signed-operation authorization. Keep the basic transfer policy clear before extending either surface.
+The metadata feature adds name, symbol, and decimals. The permit feature adds signed-operation authorization. The [Permit example](https://github.com/thruputchain/thruput-examples/tree/main/contracts/permit) shows the full flow. Keep the basic transfer policy clear before extending either surface.
 
 ## Exercise the contract
 
@@ -117,7 +117,7 @@ thruput test -p erc20
 
 The build writes `target/thruput/erc20.rv32a` and spec sidecars. The artifact test exercises the compiled guest implementation. Keep it as well as the native tests.
 
-You now have a deployable token artifact. Use [Deploy and call](/cli/deploy-and-call/) for network deployment and [Use contract bindings](/typescript/bindings/) for typed application calls. The repository's standard-token and factory examples add a fixed launch configuration for the separate launchpad application.
+You now have a deployable token artifact. Use [Deploy and call](/cli/deploy-and-call/) for network deployment and [Use contract bindings](/typescript/bindings/) for typed application calls. The repository's [token factory](https://github.com/thruputchain/thruput-examples/tree/main/contracts/token-factory) deploys a token with metadata, holder burns, and administrator clawback for the separate launchpad application.
 
 ## Work with an agent
 

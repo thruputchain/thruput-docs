@@ -263,4 +263,4 @@ impl Caller {
 }
 ```
 
-See [Handle errors](/contracts/errors/) for defining error types with `#[contract_exception]`.
+See [Handle errors](/contracts/errors/) for defining error types with `#[contract_exception]`. For a runnable example, see [Cross-call](https://github.com/thruputchain/thruput-examples/tree/main/contracts/cross-call) in the examples repository.
