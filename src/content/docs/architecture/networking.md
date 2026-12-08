@@ -25,7 +25,7 @@ Components register their addresses and readiness with the scheduler. Most use a
 
 Registration interfaces:
 
-1. **DB shards** register via `scheddb_intro_shard`. Multiple shards can register (horizontal storage scaling).
+1. **DB shards** register via `scheddb_intro_shard`. Each node runs one shard today. See [Sharded state storage](/architecture/roadmap/#sharded-state-storage).
 2. **Event server** registers via `schedevent_prepare_event` and `schedevent_activate_event`. One per node.
 3. **Executors** register via `schedexec_intro_exec`. Multiple executors can register (parallel transaction execution).
 4. **Auth server** registers via `mempoolauth_intro_auth`. Handles transaction signature verification.
