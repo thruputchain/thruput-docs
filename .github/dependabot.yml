@@ -9,6 +9,10 @@ updates:
     groups:
       npm-dependencies:
         patterns: ['*']
+    ignore:
+      # @astrojs/check 0.9.12 supports TypeScript 5 and 6 only. Remove this when it supports 7.
+      - dependency-name: typescript
+        versions: ['>=7']
   - package-ecosystem: github-actions
     directory: /
     schedule:
