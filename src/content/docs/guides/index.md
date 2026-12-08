@@ -12,3 +12,7 @@ Work through a focused project using the [examples repository](https://github.co
 - [Consume the Firehose](/guides/consume-the-firehose/): connect to whole-block delivery, acknowledge durable progress, and resume after a disconnect.
 
 For the full contract-to-application journey, follow the [counter tutorials](/tutorials/).
+
+## More examples
+
+The examples repository has more contracts and apps, each with its own README. [contracts/README.md](https://github.com/thruputchain/thruput-examples/tree/main/contracts) lists the contracts in learning order, and [apps/README.md](https://github.com/thruputchain/thruput-examples/tree/main/apps) lists five teaching apps. To try the apps without a local setup, open [examples.thruput.network](https://examples.thruput.network/). They run on Futurenet.
