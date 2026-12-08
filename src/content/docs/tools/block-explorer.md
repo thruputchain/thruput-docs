@@ -1,41 +1,49 @@
 ---
 title: Explorer
-description: Use the Futurenet explorer to look up transactions, inspect receipts and events, and check address activity.
+description: Use the Futurenet explorer to look up blocks, transactions, and addresses, inspect receipts and events, and read contract specs.
 ---
 
-Use the [Futurenet explorer](https://explorer.thruput.network/) to look up transactions, inspect receipts and events, and check address balances and recent activity. Sign in if prompted.
+Use the [Futurenet explorer](https://explorer.thruput.network/) to look up blocks, transactions, and addresses, inspect receipts and events, and check address balances and recent activity.
 
 ## Look Up a Transaction or Address
 
 1. Open the [Futurenet explorer](https://explorer.thruput.network/).
-2. Paste the transaction hash or address into the search field.
+2. Paste a transaction hash, an address, or a block height into the search field. An address can be base58 or Z StrKey.
 3. Select **Search**.
 
-The home page also lists recent native-token transfers. Select a transaction to inspect it, or follow an address link to view that address.
+The home page lists recent blocks and recent transactions. Select one to inspect it, or follow an address link to view that address.
+
+The **Base58** and **StrKey** buttons in the header select how the explorer shows addresses. Transaction hashes, block hashes, and validator IDs always use base58.
 
 ### Transactions
 
 The transaction page shows:
 
-- Transaction status and, once committed, block height and execution result.
+- Transaction status and, once committed, block height, execution result, and gas used.
+- The calls in the transaction, with each method and its decoded arguments when the contract has an embedded spec.
 - Receipt events, including decoded token transfers, mints, and burns where supported.
 - Raw receipt data for debugging.
 
 Events without a supported decoder appear as raw topics and data.
 
+### Blocks
+
+The block page shows the block header and the transactions in the block. The list is in hash order, not execution order.
+
 ### Addresses and Tokens
 
-The address page shows the native-token balance. For non-token addresses, it also shows recent transactions and sent or received native-token transfers. Recognized token contracts show token metadata and token transfer history. Other contracts can show their emitted events.
+The address page shows the native-token balance. For non-token addresses, it also shows recent transactions and sent or received native-token transfers. Recognized token contracts show token metadata and token transfer history. Other contracts can show their emitted events. A deployed contract also shows its [contract spec](/reference/contract-spec/): its methods, events, and types.
 
 Address transaction history combines transactions whose root invocation targets the address with native-token transfer activity. It does not cover every nested invocation or every token transfer involving the address.
 
 ### Share a Result
 
-Copy the page URL to share a transaction or address:
+Copy the page URL to share a transaction, address, or block:
 
 ```text
 https://explorer.thruput.network/tx/<transaction-hash>
 https://explorer.thruput.network/address/<address>
+https://explorer.thruput.network/block/<height>
 ```
 
 ## Inspect State Without an Explorer
