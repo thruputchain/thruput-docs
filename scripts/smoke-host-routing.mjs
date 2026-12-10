@@ -42,16 +42,34 @@ try {
   for (const [host, path, destination] of [
     ['thruput.network', '/?via=apex', '/?via=apex'],
     ['thruput.network', '/docs/cli/install/?via=apex', '/docs/cli/install/?via=apex'],
-    ['docs.thruput.network', '/?via=old', '/docs/?via=old'],
+    ['docs.thruput.network', '/?via=old', '/docs/get-started/?via=old'],
     ['docs.thruput.network', '/cli/install/?via=old', '/docs/cli/install/?via=old'],
     ['docs.groundhog.dev', '/programming-model/advanced/?via=old', '/docs/programming-model/advanced/?via=old'],
     ['docs.thruput.network', '/docs/get-started/', '/docs/get-started/'],
     ['docs.thruput.network', '/markdown/pages/cli/install.md', '/markdown/pages/cli/install.md'],
     ['docs.thruput.network', '/agents/historical.json', '/agents/historical.json'],
+    ['www.thruput.network', '/cli/install?via=root', '/docs/cli/install?via=root'],
+    ['www.thruput.network', '/architecture/?via=root', '/docs/architecture/?via=root'],
+    ['thruput.network', '/architecture/?via=root', '/docs/architecture/?via=root'],
+    ['www.thruput.network', '/tutorials/design-a-swap/', '/docs/tutorials/design-a-swap/'],
   ]) {
     const response = await request(host, path);
     assert.equal(response.status, 308, `${host}${path}`);
     assert.equal(response.headers.get('location'), 'https://www.thruput.network' + destination);
+  }
+  for (const host of ['www.thruput.network', 'thruput.network']) {
+    for (const path of ['/docs', '/docs/']) {
+      const response = await request(host, `${path}?via=home`);
+      assert.equal(response.status, 301, `${host}${path}`);
+      assert.equal(response.headers.get('location'), 'https://www.thruput.network/docs/get-started/?via=home');
+    }
+  }
+  // Servers never see fragments, so the retired page maps them in the browser.
+  for (const page of ['programming-model/advanced', 'tutorials/design-a-swap', 'tutorials/develop-locally',
+    'tutorials/develop-on-devnet', 'tutorials/add-events-to-a-contract']) {
+    const response = await request('www.thruput.network', `/docs/${page}/`);
+    assert.equal(response.status, 200, page);
+    assert.match(await response.text(), /data-fragment-routes/, page);
   }
   const home = await request('www.thruput.network', '/');
   for (const [from, to] of Object.entries(legacyDocsRoutes)) {

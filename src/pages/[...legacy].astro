@@ -6,21 +6,17 @@ import LegacyRedirect from '../components/LegacyRedirect.astro';
 import { docsPrefix, logicalDocsPath } from '../../scripts/docs-routing.mjs';
 import { legacyDocsRoutes } from '../../scripts/legacy-docs-routes.mjs';
 
+// Production Caddy answers the alias routes with HTTP redirects (see
+// scripts/docs-redirects.mjs). Their pages serve static previews and offline
+// snapshots. Retired pages with fragment maps always resolve in the browser.
 export async function getStaticPaths() {
   // Reuse the existing fragment maps for both old root and hosted docs URLs.
   const retired = import.meta.glob<AstroComponentFactory>([
-    './reference/cross-contract-calls.astro', './reference/error-handling.astro',
     './programming-model/advanced.astro',
     './tutorials/develop-on-devnet.astro', './tutorials/develop-locally.astro',
-    './tutorials/build-a-swap.astro', './tutorials/design-a-swap.astro',
-    './tutorials/build-a-token.astro', './tutorials/build-an-amm.astro',
-    './tutorials/consume-the-firehose.astro',
-    './tutorials/add-events-to-a-contract.astro',
+    './tutorials/design-a-swap.astro', './tutorials/add-events-to-a-contract.astro',
   ], { eager: true, import: 'default' });
-  const paths: { params: { legacy: string }, props: Props }[] = [
-    { params: { legacy: `${docsPrefix.slice(1)}${docsPrefix ? '/' : ''}start` }, props: { href: '/architecture/' } },
-    { params: { legacy: `${docsPrefix.slice(1)}${docsPrefix ? '/' : ''}start/getting-started` }, props: { href: '/get-started/contract/' } },
-  ];
+  const paths: { params: { legacy: string }, props: Props }[] = [];
   for (const [from, to] of Object.entries(legacyDocsRoutes)) {
     paths.push({ params: { legacy: `${docsPrefix.slice(1)}${docsPrefix ? '/' : ''}${from}` }, props: { href: `/${to}/` } });
     if (docsPrefix) paths.push({ params: { legacy: from }, props: { href: `/${to}/` } });
@@ -30,8 +26,6 @@ export async function getStaticPaths() {
     for (const entry of await getCollection('docs', entry => entry.id !== '404')) {
       paths.push({ params: { legacy: logicalDocsPath(`/${entry.id}`).slice(1) }, props: { href: `/${entry.id}/` } });
     }
-    paths.push({ params: { legacy: 'start' }, props: { href: '/architecture/' } });
-    paths.push({ params: { legacy: 'start/getting-started' }, props: { href: '/get-started/contract/' } });
     for (const [file, Component] of Object.entries(retired)) {
       paths.push({ params: { legacy: `docs/${file.slice(2, -6)}` }, props: { Component } });
     }

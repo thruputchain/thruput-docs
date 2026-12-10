@@ -1,7 +1,7 @@
 import { visit } from 'unist-util-visit';
 
 export const docsPrefix = process.env.THRUPUT_DOCS_SNAPSHOT ? '' : '/docs';
-const docsRoots = new Set(['architecture', 'get-started', 'start', 'cli', 'contracts', 'typescript', 'react', 'guides', 'tools', 'reference', 'tutorials', 'programming-model', 'how-it-works', 'ecosystem']);
+export const docsRoots = new Set(['architecture', 'get-started', 'start', 'cli', 'contracts', 'typescript', 'react', 'guides', 'tools', 'reference', 'tutorials', 'programming-model', 'how-it-works', 'ecosystem']);
 
 export function docsPath(path, prefix = docsPrefix) {
   return path.startsWith('/') && docsRoots.has(path.split('/')[1]) ? `${prefix}${path}` : path;

@@ -18,9 +18,13 @@ When moving a page, add its old slug to
 [scripts/legacy-docs-routes.mjs](scripts/legacy-docs-routes.mjs) and update internal links.
 The build uses this map for static redirect pages and `dist/docs-redirects.caddy`.
 Caddy imports that file to return HTTP 301 redirects for old root paths,
-`/docs` paths, and individual Markdown exports. Query strings and unchanged
-fragments are preserved. Keep existing fragment-specific redirect pages: browsers
-must resolve those maps because HTTP requests do not include URL fragments.
+`/docs` paths, and individual Markdown exports. It also redirects `/docs` to
+Get Started and other root documentation paths to `/docs`. Query strings and
+unchanged fragments are preserved. Keep existing fragment-specific redirect pages
+in `src/pages`: browsers must resolve those maps because HTTP requests do not
+include URL fragments. Add a retired page without a fragment map to the legacy
+route map instead. The static redirect pages remain for previews and offline
+snapshots.
 
 [Caddyfile](Caddyfile) serves the built files, redirects alias hosts to
 `www.thruput.network`, and serves the site and Markdown exports without authentication.
