@@ -1,7 +1,16 @@
-// Published routes from before URLs followed sidebar ownership.
-// Keep these aliases permanently. Values are canonical logical page slugs.
+// Published routes that moved or were retired. Keep these aliases permanently.
+// Values are canonical logical page slugs. Retired pages that map old fragments
+// to different pages stay in src/pages, because servers never see URL fragments.
 export const legacyDocsRoutes = {
+  'start': 'architecture',
+  'start/getting-started': 'get-started/contract',
   'start/build-with-an-agent': 'get-started/build-with-an-agent',
+  'tutorials/build-a-token': 'guides/build-a-token',
+  'tutorials/build-a-swap': 'guides/build-an-amm',
+  'tutorials/build-an-amm': 'guides/build-an-amm',
+  'tutorials/consume-the-firehose': 'guides/consume-the-firehose',
+  'reference/cross-contract-calls': 'contracts/cross-contract-calls',
+  'reference/error-handling': 'contracts/errors',
   'how-it-works/architecture': 'architecture/system-overview',
   'how-it-works/execution-model': 'architecture/execution-model',
   'how-it-works/transaction-lifecycle': 'architecture/transaction-lifecycle',
