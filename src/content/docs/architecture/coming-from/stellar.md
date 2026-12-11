@@ -19,6 +19,8 @@ The examples follow one payment. Alice starts with 100 units. She pays Bob 10 di
 
 Thruput supports the `G` public-key and `S` seed encodings for Ed25519 keys. A G public key identifies a signer, not its Thruput wallet. Thruput derives an account address from a hash of the key and a nonce, so one key can control more than one account.
 
+The same Ed25519 key, or recovery phrase, controls a Stellar account and a Thruput account. Stellar-style [wallets](/tools/wallets/) show the Thruput account as a `Z` address. A `Z` address encodes the derived Thruput address, not the `G` key, so you cannot convert one to the other.
+
 Thruput address inputs accept base58 or a checksummed Thruput `Z` StrKey. Stellar `C` contract addresses are rejected. Reports and JSON-RPC identifiers use base58. A Z address does not identify a network. Select the intended profile and use the address reported by the tools. See [keys and wallets](/cli/wallets/).
 
 ## Map the development workflow

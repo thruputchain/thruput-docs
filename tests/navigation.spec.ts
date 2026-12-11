@@ -84,7 +84,7 @@ test('entry pages keep site navigation separate from expandable documentation se
     ['Smart Contracts', '/docs/contracts/project-structure/', 'Project structure'],
     ['Tools', '/docs/tools/faucet/', 'Faucet'],
     ['Tools', '/docs/tools/block-explorer/', 'Explorer'],
-    ['Tools', '/docs/tools/wallet-extension/', 'Wallet Extension'],
+    ['Tools', '/docs/tools/wallets/', 'Wallets'],
     ['Understand Project Thruput', '/docs/architecture/system-overview/', 'System Overview'],
     ['Understand Project Thruput', '/docs/architecture/execution-model/', 'Parallel Execution'],
     ['Understand Project Thruput', '/docs/architecture/transaction-lifecycle/', 'Transaction Lifecycle'],
