@@ -7,11 +7,11 @@ Two browser wallets support Thruput. Install either one from its GitHub release 
 
 ## Thruput Wallet
 
-The [Thruput Wallet](https://github.com/thruputchain/thruput-wallet) is the dedicated Thruput wallet extension. Create a wallet, then use it with any Thruput app. Download it from the [latest release](https://github.com/thruputchain/thruput-wallet/releases/latest).
+The [Thruput Wallet](https://github.com/thruputchain/thruput-wallet) is the dedicated Thruput wallet extension. Create a wallet, then use it with any Thruput app. To show addresses as `Z` StrKeys, turn on **Stellar mode** in **Settings**. Download it from the [latest release](https://github.com/thruputchain/thruput-wallet/releases/latest).
 
 ## Thruput Varial
 
-[Thruput Varial](https://github.com/thruputchain/thruput-varial) is a fork of the Varial wallet extension. It does not support Stellar Mainnet. Use it for development only. To use Thruput, click **Thruput** in the header of the home screen. Download it from the [latest release](https://github.com/thruputchain/thruput-varial/releases/latest).
+[Thruput Varial](https://github.com/thruputchain/thruput-varial) is a fork of the Varial wallet extension. It does not support Stellar Mainnet. Use it for development only. To use Thruput, click **Thruput** in the header of the home screen. Thruput mode uses the same keys as your Stellar accounts and shows their Thruput accounts as `Z` addresses. Download it from the [latest release](https://github.com/thruputchain/thruput-varial/releases/latest).
 
 ## Install with Load unpacked
 
