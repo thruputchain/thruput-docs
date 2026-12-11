@@ -11,7 +11,7 @@ The [Thruput Wallet](https://github.com/thruputchain/thruput-wallet) is the dedi
 
 ## Thruput Varial
 
-[Thruput Varial](https://github.com/thruputchain/thruput-varial) is a fork of the Varial wallet extension. It does not support Stellar Mainnet. Use it for development only. To use Thruput, turn on **Thruput mode** in **Settings** > **General**. Download it from the [latest release](https://github.com/thruputchain/thruput-varial/releases/latest).
+[Thruput Varial](https://github.com/thruputchain/thruput-varial) is a fork of the Varial wallet extension. It does not support Stellar Mainnet. Use it for development only. To use Thruput, click **Thruput** in the header of the home screen. Download it from the [latest release](https://github.com/thruputchain/thruput-varial/releases/latest).
 
 ## Install with Load unpacked
 
@@ -22,6 +22,6 @@ The [Thruput Wallet](https://github.com/thruputchain/thruput-wallet) is the dedi
 
 ![Chrome's Extensions page with Developer mode enabled and the Load unpacked button](/images/wallet/wallet-install.png)
 
-To update, replace the folder's contents with a newer release and click **Reload** on the wallet's card. To get test tokens, see [Faucet](/tools/faucet/). If an app does not detect the wallet, enable the extension and refresh the app tab.
+To update, replace the folder's contents with a newer release and click **Reload** on the wallet's card. Always load the same folder: Chrome treats another folder as a new extension, with an empty wallet. Keep your recovery phrase. To get test tokens, see [Faucet](/tools/faucet/). If an app does not detect the wallet, enable the extension and refresh the app tab.
 
 For application integration, see the [TypeScript integration](/typescript/wallet-integration/) or [React wallet hooks](/react/wallets/).
