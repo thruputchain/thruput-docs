@@ -11,6 +11,8 @@ Project Thruput is a development network. Its relationship to the Stellar networ
 
 Install the [Thruput CLI](/cli/install/). `thruput new` [creates a project](/cli/create-project/) with native and RV32 guest tests.
 
+For each [Soroban example contract](https://github.com/stellar/soroban-examples), [thruput-soroban-examples](https://github.com/thruputchain/thruput-soroban-examples) has a Thruput port in a folder of the same name. Each port's README lists how it differs from the Soroban version, and why.
+
 The examples follow one payment. Alice starts with 100 units. She pays Bob 10 directly, then 7 through a router. Alice ends with 83 and Bob with 17. Mallory tries to spend Alice's balance and is refused. The Soroban side is a small fixed-supply teaching ledger, not a full token implementation. It follows the official [Soroban auth](https://developers.stellar.org/docs/build/smart-contracts/example-contracts/auth) and [cross-contract](https://developers.stellar.org/docs/build/smart-contracts/example-contracts/cross-contract-call) examples: enum storage keys, a generated client, typed errors, and scoped authorization tests. The Thruput side uses the ERC20 token from [Build a token](/guides/build-a-token/).
 
 ## Keys and addresses
