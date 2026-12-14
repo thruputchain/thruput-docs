@@ -69,7 +69,7 @@ description: Provider props, wallet hooks, query hooks, transaction hooks, and r
 | API | Inputs / result |
 | --- | --- |
 | `useBalance({ address?, query? }?)` | Native-token balance |
-| `useTokenBalance({ token?, address?, query? })` | Standard ERC-20 balance |
+| `useTokenBalance({ token?, address?, query? })` | Standard Token balance |
 | `BalanceAddress` | Base58 string or SDK-branded address bytes |
 | `BalanceData` | `{ rawBalance: bigint; stateBlockHeight: bigint }` |
 | Hook result | TanStack Query state plus `queryKey`; `query.select` can change observer data type |

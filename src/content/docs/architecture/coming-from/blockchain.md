@@ -77,7 +77,7 @@ The transfer example uses relative balance adjustments so compatible transfers c
 Continue in layers:
 
 1. [Contract quickstart](/get-started/contract/) builds and deploys your first contract.
-2. [Build a Token](/guides/build-a-token/) applies checked and lazy balance operations in a complete ERC-20-style contract.
+2. [Build a Token](/guides/build-a-token/) applies checked and lazy balance operations in a complete Token-style contract.
 3. [Contract Execution](/contracts/execution/) and [Storage Types](/contracts/storage-types/) give the full contract-author model.
 4. [How Conflicts Are Resolved](/architecture/execution-model/#how-conflicts-are-resolved) explains the engine's reservation machinery.
 

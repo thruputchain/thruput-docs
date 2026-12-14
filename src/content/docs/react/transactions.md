@@ -11,7 +11,7 @@ This component sends a small native-token transfer to an already funded recipien
 
 ```tsx
 import { gasAmount, isThruputError, parseUnits, toBase58, type ContractAddress } from "@thruputchain/client";
-import { ERC20 } from "@thruputchain/client/contracts";
+import { Token } from "@thruputchain/client/contracts";
 import { NATIVE_TOKEN_ADDRESS } from "@thruputchain/protocol";
 import { useExecute, useWallet, type ExecuteVariables } from "@thruputchain/react";
 
@@ -29,7 +29,7 @@ export function SendNativeTokens({ receiver, savePending }: {
   function send() {
     execution.mutate({
       request: {
-        invocation: ERC20.v0_1.transfer.invocation(NATIVE_TOKEN_ADDRESS, gasAmount(500_000n), {
+        invocation: Token.v0_1.transfer.invocation(NATIVE_TOKEN_ADDRESS, gasAmount(500_000n), {
           receiver,
           amount: parseUnits("0.0001", 7),
         }),

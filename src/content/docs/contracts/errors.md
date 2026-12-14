@@ -46,7 +46,7 @@ Enum errors carry variant-level meaning. Each variant gets an explicit `i32` dis
 use thruput_sdk::*;
 
 #[contract_exception]
-pub enum ERC20Error {
+pub enum TokenError {
     AlreadyInitialized = 1,
     MustBeContractOwner = 2,
     TooLarge = 3,
@@ -87,7 +87,7 @@ use thruput_sdk::*;
 
 fn transfer(&mut self, receiver: &ContractAddress, amount: Amount) {
     if amount < 0 {
-        throw(ERC20Error::NegativeAmount);
+        throw(TokenError::NegativeAmount);
     }
     // ...
 }
@@ -103,7 +103,7 @@ use thruput_sdk::*;
 fn mint(&mut self, receiver: &ContractAddress, amount: Amount) {
     ensure(
         get_caller() == self._administrator(),
-        ERC20Error::MustBeContractOwner,
+        TokenError::MustBeContractOwner,
     );
 
     self._increase_total_supply(amount);
@@ -122,7 +122,7 @@ fn _decrease_balance(&mut self, owner: &ContractAddress, amount: Amount) {
     self.balances
         .at_mut(owner)
         .try_decrease(amount)
-        .or_throw(ERC20Error::TooLarge);
+        .or_throw(TokenError::TooLarge);
 }
 ```
 
@@ -260,7 +260,7 @@ match client.try_throw_undeclared() {
 }
 ```
 
-This is what lets an extension define errors the base interface does not declare. `ERC20PausableError::EnforcedPause` can come back from `ERC20::transfer`, and an `ERC20Client` caller matches it in the same `match_exn!` as `ERC20Error`, no separate decode step, and no coupling of the base interface to the extension.
+This is what lets an extension define errors the base interface does not declare. `TokenPausableError::EnforcedPause` can come back from `Token::transfer`, and a `TokenClient` caller matches it in the same `match_exn!` as `TokenError`, no separate decode step, and no coupling of the base interface to the extension.
 
 ### Matching a single type
 
@@ -269,7 +269,7 @@ When only one exception type matters, `try_as` skips the macro:
 ```rust
 assert_eq!(
     client.try_transfer(&to, 1).unwrap_err().try_as(),
-    Some(ERC20PausableError::EnforcedPause),
+    Some(TokenPausableError::EnforcedPause),
 );
 ```
 

@@ -28,12 +28,12 @@ Create `src/index.ts`:
 
 ```ts
 import { createThruputClient, futurenet, formatUnits, getContract } from "@thruputchain/client";
-import { ERC20 } from "@thruputchain/client/contracts";
+import { Token } from "@thruputchain/client/contracts";
 import { NATIVE_TOKEN_ADDRESS } from "@thruputchain/protocol";
 
 async function main() {
   const client = await createThruputClient({ cluster: futurenet() });
-  const nativeToken = getContract({ binding: ERC20.v0_1, address: NATIVE_TOKEN_ADDRESS, client });
+  const nativeToken = getContract({ binding: Token.v0_1, address: NATIVE_TOKEN_ADDRESS, client });
   const supply = await nativeToken.totalSupply.view({ args: undefined });
 
   console.log("Native-token supply:", formatUnits(supply.value, 7));

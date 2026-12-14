@@ -154,7 +154,7 @@ Use same-block transactions to test merges and exclusion:
 
 ```rust
 fn transfer(env: &TestEnvironmentHandle, from: ContractAddress, to: ContractAddress, amount: i128) -> TransactResult {
-    env.transact(|tx| tx.call(&from).run(move || ERC20Client::new(&token()).transfer(&to, amount)))
+    env.transact(|tx| tx.call(&from).run(move || TokenClient::new(&token()).transfer(&to, amount)))
 }
 
 // Alice holds 100. Both transfers run in the same block.
@@ -165,7 +165,7 @@ env.advance_block();
 
 `assert_commit_failed_nondeterministically()` means the root call succeeded but its deltas could not be reserved with the block's other changes. On a network, that attempt is excluded from the proposal. This assertion does not test scheduler requeue, RPC status, or client resubmission. See [Exclusion, requeue, and resubmission](/architecture/transaction-lifecycle/#exclusion-requeue-and-resubmission) for those separate behaviors.
 
-`TransactResult` also provides `assert_return_as::<T>()`, `assert_abort_as::<E>()`, `events()`, and `filter_events::<E>()`. See [`contracts/erc20/tests/same_block.rs`](https://github.com/thruputchain/thruput-examples/blob/main/contracts/erc20/tests/same_block.rs) for more same-block cases.
+`TransactResult` also provides `assert_return_as::<T>()`, `assert_abort_as::<E>()`, `events()`, and `filter_events::<E>()`. See [`contracts/token/tests/same_block.rs`](https://github.com/thruputchain/thruput-examples/blob/main/contracts/token/tests/same_block.rs) for more same-block cases.
 
 ## Integration Test Environment
 

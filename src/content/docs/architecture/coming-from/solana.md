@@ -47,7 +47,7 @@ Project Thruput deployment derives an address from the deployer, nonce, and code
 Use a generated client for another contract:
 
 ```rust
-let token = ERC20Client::new(&token_address);
+let token = TokenClient::new(&token_address);
 token.transfer(&recipient, amount);
 ```
 
@@ -118,7 +118,7 @@ This updates the token's own balance map. To transfer another contract's token, 
 ### Cross-Program Invocation → Cross-Contract Call
 
 ```rust
-let token = ERC20Client::new(&token_address);
+let token = TokenClient::new(&token_address);
 let result = token.try_mint(&recipient, amount);
 ```
 

@@ -3,7 +3,7 @@ title: Read balances
 description: Read native-token and contract-token balances for a connected account or an explicit address.
 ---
 
-Use `useBalance` for the native token and `useTokenBalance` for a standard ERC-20 contract. Both return query state, a `queryKey`, and data containing `rawBalance` and `stateBlockHeight`.
+Use `useBalance` for the native token and `useTokenBalance` for a standard Token contract. Both return query state, a `queryKey`, and data containing `rawBalance` and `stateBlockHeight`.
 
 ## Follow the connected account
 

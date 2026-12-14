@@ -13,7 +13,7 @@ Install the [Thruput CLI](/cli/install/). `thruput new` [creates a project](/cli
 
 For each [Soroban example contract](https://github.com/stellar/soroban-examples), [thruput-soroban-examples](https://github.com/thruputchain/thruput-soroban-examples) has a Thruput port in a folder of the same name. Each port's README lists how it differs from the Soroban version, and why.
 
-The examples follow one payment. Alice starts with 100 units. She pays Bob 10 directly, then 7 through a router. Alice ends with 83 and Bob with 17. Mallory tries to spend Alice's balance and is refused. The Soroban side is a small fixed-supply teaching ledger, not a full token implementation. It follows the official [Soroban auth](https://developers.stellar.org/docs/build/smart-contracts/example-contracts/auth) and [cross-contract](https://developers.stellar.org/docs/build/smart-contracts/example-contracts/cross-contract-call) examples: enum storage keys, a generated client, typed errors, and scoped authorization tests. The Thruput side uses the ERC20 token from [Build a token](/guides/build-a-token/).
+The examples follow one payment. Alice starts with 100 units. She pays Bob 10 directly, then 7 through a router. Alice ends with 83 and Bob with 17. Mallory tries to spend Alice's balance and is refused. The Soroban side is a small fixed-supply teaching ledger, not a full token implementation. It follows the official [Soroban auth](https://developers.stellar.org/docs/build/smart-contracts/example-contracts/auth) and [cross-contract](https://developers.stellar.org/docs/build/smart-contracts/example-contracts/cross-contract-call) examples: enum storage keys, a generated client, typed errors, and scoped authorization tests. The Thruput side uses the token from [Build a token](/guides/build-a-token/).
 
 ## Keys and addresses
 
@@ -75,11 +75,11 @@ fn transfer(&mut self, receiver: &ContractAddress, amount: Amount) {
 }
 ```
 
-Here, `Amount` is `i128`. The excerpt simplifies error handling: the example token uses `try_decrease` and throws `ERC20Error::TooLarge` when the balance is insufficient. The checked debit detects insufficient funds during execution. The lazy credit records a relative change. Relative changes from different transactions can merge if the combined result stays within the balance bounds.
+Here, `Amount` is `i128`. The excerpt simplifies error handling: the example token uses `try_decrease` and throws `TokenError::TooLarge` when the balance is insufficient. The checked debit detects insufficient funds during execution. The lazy credit records a relative change. Relative changes from different transactions can merge if the combined result stays within the balance bounds.
 
 [Build a token](/guides/build-a-token/) covers the complete example: initialization, supply policy, error mapping, allowances, and events.
 
-Thruput tokens use native contract interfaces. The SDK's `thruput-sep41` client adapter provides familiar token operations over supported ERC20 interfaces. It uses Thruput caller authorization, native events, and Thruput block heights for approval expiry. See [Rust API Docs](/contracts/reference/rust-api-docs/) for exact signatures and the [adapter's API comments](https://github.com/thruputchain/thruput-sdk-rs/blob/main/standard-impls/thruput-sep41/src/lib.rs) for its requirements and differences.
+Thruput tokens use native contract interfaces. The SDK's `thruput-sep41` client adapter provides familiar token operations over supported Token interfaces. It uses Thruput caller authorization, native events, and Thruput block heights for approval expiry. See [Rust API Docs](/contracts/reference/rust-api-docs/) for exact signatures and the [adapter's API comments](https://github.com/thruputchain/thruput-sdk-rs/blob/main/standard-impls/thruput-sep41/src/lib.rs) for its requirements and differences.
 
 The adapter does not provide Soroban ABI compatibility. Moving assets between Stellar and Thruput through a bridge is a separate integration. Each bridge defines its supported assets and transfer guarantees.
 
@@ -129,7 +129,7 @@ The working port uses the token's allowance interface. Alice first calls the tok
 ```rust
 pub fn pay(token: &ContractAddress, to: &ContractAddress, amount: i128) {
     let payer = get_caller();
-    ERC20Client::new(token).transfer_from(&payer, to, amount);
+    TokenClient::new(token).transfer_from(&payer, to, amount);
 }
 ```
 

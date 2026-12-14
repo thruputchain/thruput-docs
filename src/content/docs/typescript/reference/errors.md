@@ -199,9 +199,9 @@ View abort, fault, or unsupported result. **Context:** `method`, `entrypoint`, `
 
 ```ts
 try {
-  await ERC20.v0_1.transfer.view({ client, address, args });
+  await Token.v0_1.transfer.view({ client, address, args });
 } catch (error) {
-  const failure = ERC20.v0_1.transfer.decodeError(error);
+  const failure = Token.v0_1.transfer.decodeError(error);
   if (failure?.kind === "abort") console.log(failure.exception);
 }
 ```

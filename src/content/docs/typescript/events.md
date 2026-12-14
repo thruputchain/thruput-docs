@@ -3,18 +3,18 @@ title: Read events
 description: Filter and decode contract events, walk historical pages, and save progress without missing rows.
 ---
 
-Use a generated event descriptor to build filters and decode payloads. This page uses the supplied ERC-20 `TransferEvent`; a custom contract uses the event exported by its generated bindings.
+Use a generated event descriptor to build filters and decode payloads. This page uses the supplied Token `TransferEvent`; a custom contract uses the event exported by its generated bindings.
 
 ## Query events
 
 With the client from [Connect to a network](/typescript/connect/), create `src/events.ts`:
 
 ```ts
-import { thruput_erc20_if } from "@thruputchain/client/contracts";
+import { thruput_token_if } from "@thruputchain/client/contracts";
 import { NATIVE_TOKEN_ADDRESS } from "@thruputchain/protocol";
 import { client } from "./client.js";
 
-const { TransferEvent } = thruput_erc20_if.v0_1.events;
+const { TransferEvent } = thruput_token_if.v0_1.events;
 const page = await client.getContractEvents({
   event: TransferEvent,
   addresses: [NATIVE_TOKEN_ADDRESS],

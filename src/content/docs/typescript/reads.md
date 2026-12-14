@@ -11,11 +11,11 @@ Use the `src/client.ts` from [Connect to a network](/typescript/connect/). Creat
 
 ```ts
 import { formatUnits, getContract } from "@thruputchain/client";
-import { ERC20 } from "@thruputchain/client/contracts";
+import { Token } from "@thruputchain/client/contracts";
 import { NATIVE_TOKEN_ADDRESS } from "@thruputchain/protocol";
 import { client } from "./client.js";
 
-const nativeToken = getContract({ binding: ERC20.v0_1, address: NATIVE_TOKEN_ADDRESS, client });
+const nativeToken = getContract({ binding: Token.v0_1, address: NATIVE_TOKEN_ADDRESS, client });
 const result = await nativeToken.totalSupply.view({ args: undefined });
 console.log("Native-token supply:", formatUnits(result.value, 7));
 console.log("Read at block:", result.stateBlockHeight.toString());
@@ -25,7 +25,7 @@ console.log("Read at block:", result.stateBlockHeight.toString());
 npx tsx src/read.ts
 ```
 
-The client supplies the standard ERC-20 binding, and the protocol package supplies the deployed native-token address as `NATIVE_TOKEN_ADDRESS`. No Rust contract or generated application file is needed for this example.
+The client supplies the standard Token binding, and the protocol package supplies the deployed native-token address as `NATIVE_TOKEN_ADDRESS`. No Rust contract or generated application file is needed for this example.
 
 ## Pass arguments and caller context
 
@@ -71,8 +71,8 @@ export async function readTokenSnapshot(ownerText: string, minStateBlockHeight?:
   const owner = addressFromBase58(ownerText);
   const snapshot = await client.readViews({
     calls: [
-      ERC20.v0_1.totalSupply.viewRequest({ address: NATIVE_TOKEN_ADDRESS }),
-      ERC20.v0_1.getBalanceOf.viewRequest({
+      Token.v0_1.totalSupply.viewRequest({ address: NATIVE_TOKEN_ADDRESS }),
+      Token.v0_1.getBalanceOf.viewRequest({
         address: NATIVE_TOKEN_ADDRESS,
         args: { addr: owner },
       }),

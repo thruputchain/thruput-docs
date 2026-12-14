@@ -134,7 +134,7 @@ Simulations and gas calibration on a live local node are in `contracts/swap/benc
 Build the guest contracts used by the suite:
 
 ```bash
-thruput build -p erc20
+thruput build -p token
 thruput build -p swap-factory
 thruput build -p swap-handler
 thruput build -p swap-driver

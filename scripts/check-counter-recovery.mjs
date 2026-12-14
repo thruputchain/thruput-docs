@@ -10,7 +10,7 @@ const parent = pathToFileURL(resolve(app, 'package.json')).href;
 const require = createRequire(parent);
 const { tsImport } = await import(pathToFileURL(require.resolve('tsx/esm/api')).href);
 const sdk = await tsImport('@thruputchain/client', parent);
-const { ERC20 } = await tsImport('@thruputchain/client/contracts', parent);
+const { Token } = await tsImport('@thruputchain/client/contracts', parent);
 const { MockTransport } = await tsImport('@thruputchain/client/transport', parent);
 const { archiveExpiredUpdate } = await tsImport(pathToFileURL(resolve(app, 'src/updates.ts')).href, parent);
 const client = await sdk.createThruputClient({
@@ -21,7 +21,7 @@ const signer = new sdk.PrivateKeySigner(new Uint8Array(32).fill(1));
 const account = sdk.createPubkeyAccount({ signer });
 const wallet = sdk.createWalletClient({ client, account });
 const tx = await wallet.prepareExecution({
-  invocation: ERC20.v0_1.transfer.invocation(account.address, sdk.gasAmount(500_000n), { receiver: account.address, amount: 1n }),
+  invocation: Token.v0_1.transfer.invocation(account.address, sdk.gasAmount(500_000n), { receiver: account.address, amount: 1n }),
   gasLimit: sdk.gasAmount(1_000_000n),
 });
 const signed = await sdk.signTransaction(tx, [{ signer, publicKeyId: 0n }], client.network.networkHash);

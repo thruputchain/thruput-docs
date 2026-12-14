@@ -120,7 +120,7 @@ self.balances.at_mut(&alice).increase(10);       // Tx A
 self.balances.at_mut(&alice).lazy_increase(20);  // Tx B, merges to +30
 ```
 
-Maps can nest: `Map<K, Map<K2, Balance>>` gives composite keys with independent conflict domains at each level. The ERC-20 allowance pattern uses this for owner and spender pairs.
+Maps can nest: `Map<K, Map<K2, Balance>>` gives composite keys with independent conflict domains at each level. The Token allowance pattern uses this for owner and spender pairs.
 
 Maps cannot enumerate keys, so a whole `Map` cannot be deleted. Delete one entry with `delete_at(&key)`, or call `delete()` on a deletable handle. Deleting data returns its [storage deposit](/architecture/storage-economics/#storage-refundable-deposits).
 

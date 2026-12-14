@@ -15,7 +15,7 @@ const ceiling = 8_000_000;
     <div class="chart-heading">
         <div>
             <h3 id="scaling-title">More machines. More work.</h3>
-            <p class="chart-workload">Measured ERC-20 payments / second</p>
+            <p class="chart-workload">Measured Token payments / second</p>
         </div>
         <div class="chart-highlight">
             <strong>{formatRate(last.rate)}</strong>
@@ -35,7 +35,7 @@ const ceiling = 8_000_000;
     </div>
     <p class="axis-label">Executor hosts (64 cores each)</p>
     <figcaption id="scaling-basis">
-        Real RV32 ERC-20 transfers between 100 hot accounts. This benchmark measures
+        Real RV32 Token transfers between 100 hot accounts. This benchmark measures
         execution, signature checks, and block open-to-commit work in Thruput’s core
         execution engine. It excludes overhead from consensus, the mempool, and client
         JSON-RPC submission.

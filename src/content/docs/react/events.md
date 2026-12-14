@@ -9,12 +9,12 @@ Compose the TypeScript client's event actions with TanStack Query. Generated bin
 
 ```tsx
 import { toBase58 } from "@thruputchain/client";
-import { thruput_erc20_if } from "@thruputchain/client/contracts";
+import { thruput_token_if } from "@thruputchain/client/contracts";
 import { NATIVE_TOKEN_ADDRESS } from "@thruputchain/protocol";
 import { getClientQueryKey, useClient } from "@thruputchain/react";
 import { useQuery } from "@tanstack/react-query";
 
-const { TransferEvent } = thruput_erc20_if.v0_1.events;
+const { TransferEvent } = thruput_token_if.v0_1.events;
 
 export function RecentTransfers() {
   const client = useClient();

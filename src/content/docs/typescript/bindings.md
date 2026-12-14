@@ -7,7 +7,7 @@ Bindings describe a contract's API. The client runtime uses them to encode argum
 
 ## Obtain the binding
 
-The client supplies standard bindings such as `ERC20` through `@thruputchain/client/contracts`. For a custom contract, obtain its generated `.ts` file, address, and network from the contract author.
+The client supplies standard bindings such as `Token` through `@thruputchain/client/contracts`. For a custom contract, obtain its generated `.ts` file, address, and network from the contract author.
 
 Generate a binding yourself only when you have its build or canonical spec. See [CLI code generation](/cli/codegen/) and [the contract-side handoff](/contracts/client-bindings/).
 
@@ -16,9 +16,9 @@ Regenerate when methods, argument or return types, declared exceptions, or event
 ## Select an Interface Version
 
 ```ts
-import { ERC20 } from "@thruputchain/client/contracts";
+import { Token } from "@thruputchain/client/contracts";
 
-const tokenInterface = ERC20.v0_1;
+const tokenInterface = Token.v0_1;
 ```
 
 Methods and their types live under an interface's compatibility major. A generated counter might export `Counter.v0_1`; use the actual exports in its generated file rather than reconstructing names.
@@ -36,11 +36,11 @@ The value alias does not create a TypeScript type namespace. Keep the full path 
 
 ```ts
 import { getContract } from "@thruputchain/client";
-import { ERC20 } from "@thruputchain/client/contracts";
+import { Token } from "@thruputchain/client/contracts";
 import { NATIVE_TOKEN_ADDRESS } from "@thruputchain/protocol";
 import { client } from "./client.js";
 
-const nativeToken = getContract({ binding: ERC20.v0_1, address: NATIVE_TOKEN_ADDRESS, client });
+const nativeToken = getContract({ binding: Token.v0_1, address: NATIVE_TOKEN_ADDRESS, client });
 const supply = await nativeToken.totalSupply.view({ args: undefined });
 ```
 
@@ -106,4 +106,4 @@ Bindings describe structs, enum variants, unions, tuples, and optional values. U
 
 ## Standard Bindings
 
-The client includes versioned DefaultWallet and ERC-20 interfaces, plus related metadata, permit, and signed-operation interfaces. Use the [generated client API](https://client-ts.thruput.network/) for the complete export list.
+The client includes versioned DefaultWallet and Token interfaces, plus related metadata, permit, and signed-operation interfaces. Use the [generated client API](https://client-ts.thruput.network/) for the complete export list.

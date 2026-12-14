@@ -100,7 +100,7 @@ Project Thruput does not invoke `initialize` automatically or make it once-only.
 
 Define events with `#[derive(Event)]`, mark filterable fields with `#[topic]`, and declare emitted types on the contract interface. See [Events](/contracts/events/) for the complete pattern and [Read events](/typescript/events/) for application queries.
 
-[Build a token](/guides/build-a-token/) walks through the maintained ERC-20 implementation, including allowances, supply policy, events, and tests.
+[Build a token](/guides/build-a-token/) walks through the maintained Token implementation, including allowances, supply policy, events, and tests.
 
 ## What Doesn't Exist
 

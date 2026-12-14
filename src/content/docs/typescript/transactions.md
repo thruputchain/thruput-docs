@@ -11,14 +11,14 @@ Set up and fund the account from [Use a signer in scripts](/typescript/accounts/
 
 ```ts
 import { addressFromBase58, gasAmount, parseUnits, toBase58 } from "@thruputchain/client";
-import { ERC20 } from "@thruputchain/client/contracts";
+import { Token } from "@thruputchain/client/contracts";
 import { NATIVE_TOKEN_ADDRESS } from "@thruputchain/protocol";
 import { wallet } from "./wallet.js";
 
 const recipient = process.env.THRUPUT_RECIPIENT;
 if (!recipient) throw new Error("Set THRUPUT_RECIPIENT to a funded base58 address");
 
-const transfer = ERC20.v0_1.transfer.call({
+const transfer = Token.v0_1.transfer.call({
   address: NATIVE_TOKEN_ADDRESS,
   gasLimit: gasAmount(500_000n),
   args: {
@@ -47,7 +47,7 @@ Use the adapter returned by [Connect a wallet](/typescript/wallet-integration/).
 ```ts
 import type { ContractAddress } from "@thruputchain/client";
 import { gasAmount, parseUnits } from "@thruputchain/client";
-import { ERC20 } from "@thruputchain/client/contracts";
+import { Token } from "@thruputchain/client/contracts";
 import { NATIVE_TOKEN_ADDRESS } from "@thruputchain/protocol";
 import type { ProviderWalletClient, ProviderExecutionOptions } from "@thruputchain/client/wallet";
 
@@ -56,7 +56,7 @@ export function sendNativeToken(
   receiver: ContractAddress,
   onSigned: ProviderExecutionOptions["onSigned"],
 ) {
-  const transfer = ERC20.v0_1.transfer.call({
+  const transfer = Token.v0_1.transfer.call({
     address: NATIVE_TOKEN_ADDRESS,
     gasLimit: gasAmount(500_000n),
     args: { receiver, amount: parseUnits("0.0001", 7) },

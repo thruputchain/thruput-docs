@@ -14,8 +14,8 @@ For interface design, see [Methods and interfaces](/contracts/methods/). For mac
 Single error type:
 
 ```rust
-#[contract(client = ERC20Client, throws = ERC20Error)]
-pub trait ERC20 {
+#[contract(client = TokenClient, throws = TokenError)]
+pub trait Token {
     fn transfer(&mut self, receiver: &ContractAddress, amount: Amount);
     fn get_balance_of(&self, addr: &ContractAddress) -> Amount;
 }
@@ -44,7 +44,7 @@ For each method `foo`, the generated client provides:
 Construct a client with the target contract's address, then call methods on it.
 
 ```rust
-let token = ERC20Client::new(&token_addr);
+let token = TokenClient::new(&token_addr);
 let balance = token.get_balance_of(&account);
 token.transfer(&recipient, 100);
 ```
@@ -53,14 +53,14 @@ Client methods take `&self` (not `&mut self`). Clients are lightweight value typ
 
 ### Typed addresses
 
-Rust SDK 0.64.0 adds `Address<C>` for an address with an expected client interface. For example, `Address<ERC20Client>` gives you an ERC-20 client through `address.client()`. Rust checks which client you use at compile time. Use interface discovery if you need to check what a deployed contract claims to support. `Address<C>` and `ContractAddress` use the same encoding.
+Rust SDK 0.64.0 adds `Address<C>` for an address with an expected client interface. For example, `Address<TokenClient>` gives you a Token client through `address.client()`. Rust checks which client you use at compile time. Use interface discovery if you need to check what a deployed contract claims to support. `Address<C>` and `ContractAddress` use the same encoding.
 
 ## Gas Limits
 
 Use `with_gas_limit` to cap how much computation the callee can perform. It returns a new client instance (non-mutating).
 
 ```rust
-let token = ERC20Client::new(&token_addr);
+let token = TokenClient::new(&token_addr);
 let capped = token.with_gas_limit(500_000);
 capped.transfer(&recipient, 100);
 ```
@@ -77,7 +77,7 @@ The default request is `u64::MAX`; the child is still bounded by the caller's re
 `with_commit_locking()` and `with_read_only()` return a configured copy of the client. They can be combined:
 
 ```rust
-let result = ERC20Client::new(&token_addr)
+let result = TokenClient::new(&token_addr)
     .with_commit_locking()
     .with_read_only()
     .try_get_balance_of(&account);
@@ -164,11 +164,11 @@ match client.try_transfer(&recipient, 100) {
         // The callee panicked
     }
     Err(e) => match_exn!(e, {
-        ERC20Error::MustBeContractOwner => {
+        TokenError::MustBeContractOwner => {
             // Caller is not the owner
         }
-        ERC20PausableError::EnforcedPause => {
-            // Declared by an extension the ERC20 interface knows nothing
+        TokenPausableError::EnforcedPause => {
+            // Declared by an extension the Token interface knows nothing
             // about, matched here exactly like a declared error
         }
         LibraryExn::NonNegativeIntUnderflow => {
@@ -193,7 +193,7 @@ When only one exception type matters, `try_as` skips the macro:
 ```rust
 assert_eq!(
     client.try_transfer(&recipient, 100).unwrap_err().try_as(),
-    Some(ERC20Error::MustBeContractOwner),
+    Some(TokenError::MustBeContractOwner),
 );
 ```
 
@@ -233,15 +233,15 @@ fn forward_alpha(target: ContractAddress) {
 
 ## Full Example
 
-A contract that calls an ERC20 token contract:
+A contract that calls a token contract:
 
 ```rust
 #![cfg_attr(not(feature = "dev"), no_std)]
 
-pub use thruput_erc20_if as erc20_if;
+pub use thruput_token_if as token_if;
 
-use erc20_if::Amount;
-use erc20_if::ERC20Client;
+use token_if::Amount;
+use token_if::TokenClient;
 use thruput_sdk::storage::Value;
 use thruput_sdk::*;
 
@@ -257,7 +257,7 @@ impl Caller {
     }
 
     pub fn check_balance(&self, account: &ContractAddress) -> Amount {
-        let token = ERC20Client::new(&self.token_contract.get());
+        let token = TokenClient::new(&self.token_contract.get());
         token.get_balance_of(account)
     }
 }
