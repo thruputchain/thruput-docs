@@ -7,17 +7,16 @@ Build the `token` contract in the [examples repository](https://github.com/thrup
 
 This is a contract guide. The [counter series](/tutorials/build-a-counter/) covers the full contract-to-application journey; [TypeScript](/typescript/) covers application interactions.
 
-## Recognize a standard token
+## Check token capabilities
 
-A standard token provides both `Token` and `TokenMetadata`. The Rust SDK's
-`StandardTokenClient::new(&address).is_supported()` asks
-`InterfaceDiscovery` for both in one call. Only `Some(true)` confirms
-support. Read the balance in base units and format it with the contract's
-`decimals()`. The token also provides `name()` and `symbol()`.
+`Token` defines balances, transfers, allowances and total supply.
+Use `InterfaceDiscovery` to check any extensions your application needs.
+For example, `TokenMetadata` provides `name()`, `symbol()` and `decimals()`.
+If you don't know the decimal scale, show balances in base units.
 
-A fixed-supply token can qualify without mint or burn. Query `TokenMint`
-and `TokenBurn` separately if your application needs them. The native
-token supports mint and permit and omits burn. This example exposes its own
+A fixed-supply token can omit `TokenMint` and `TokenBurn`. The native
+token supports mint and permit but omits burn and metadata. Use the
+network's native divisibility for display. This example exposes its own
 `ExampleInit` and `MetadataInit` entrypoints for deployment.
 
 ### Migrating existing contracts
