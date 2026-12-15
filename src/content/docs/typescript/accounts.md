@@ -46,6 +46,8 @@ export const account = createPubkeyAccount({
 
 One seed gives a different account under each scheme. ML-DSA-65 keys have no StrKey form, and an ML-DSA-65 signed transaction is about 5 KB larger than an Ed25519 one.
 
+Fund the new account before you send its first transaction. The node rejects submissions from accounts that have never received native tokens. Use the [Futurenet faucet](/tools/faucet/) or the [local faucet](#use-a-local-development-account).
+
 ## Request Futurenet funds
 
 Create `src/fund.ts`:
