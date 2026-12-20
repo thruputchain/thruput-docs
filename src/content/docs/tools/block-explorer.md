@@ -46,6 +46,12 @@ https://explorer.thruput.network/address/<address>
 https://explorer.thruput.network/block/<height>
 ```
 
+## Community Explorers
+
+Community members run other explorers for Futurenet. The Thruput team does not operate or review them.
+
+- [ThruputScan](https://thruputscan.com/) ([source](https://github.com/tolgayayci/thruput-explorer)): blocks, transactions, addresses, contract specs, and live network throughput. It uses the same paths as the Futurenet explorer, such as `https://thruputscan.com/tx/<transaction-hash>`.
+
 ## Inspect State Without an Explorer
 
 Use the CLI for terminal workflows, local nodes, or when the explorer is unavailable:
