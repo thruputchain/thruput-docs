@@ -46,9 +46,16 @@ Keys live under `${XDG_CONFIG_HOME:-$HOME/.config}/thruput/keys/`. Wallet bindin
 
 Address inputs accept base58 or a checksummed Thruput `Z` StrKey for native wallets
 and deployed contracts. Stellar C addresses are rejected. Z does not distinguish
-local, test, and production networks; select the intended profile. Reports and
-saved public configuration use base58. G public keys identify Ed25519 signers,
+local, test, and production networks; select the intended profile.
+G public keys identify Ed25519 signers,
 not Thruput wallet addresses; S seeds remain valid for explicit key import.
+
+The CLI displays addresses in base58 by default. To match a wallet that shows
+`Z` addresses, run `thruput config set address-format strkey`. This applies to
+all profiles, including transaction confirmation prompts. Use `--address-format
+base58` or `--address-format strkey` for one command. Run `thruput config unset
+address-format` to restore the default. JSON output and saved addresses always
+use base58.
 
 ## Select an account
 
