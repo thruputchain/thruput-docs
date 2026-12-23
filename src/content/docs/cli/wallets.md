@@ -16,7 +16,7 @@ thruput wallet create --key alice --profile futurenet
 
 Confirm wallet creation. The CLI derives a native account and saves its address, owner, and account nonce. It does not deploy a wallet contract or request funds.
 
-An ordinary stored key can also use its native account without a saved binding. Saving a binding is useful when you want a name for selection and inspection. Existing legacy wallet bindings keep their original account identity and transaction format.
+In CLI `0.50.0-rc.3`, saving a binding does not select it. Without a selected wallet, transfers, calls, and deployments use the signing key's native account with nonce zero. Existing legacy wallet bindings keep their original account identity and transaction format.
 
 ### ML-DSA-65 keys
 
@@ -60,7 +60,9 @@ thruput balance alice --profile futurenet
 
 A profile's `default-key` can override the global key. Inspect it with `thruput config get futurenet --sources`. Selecting a key does not replace an explicitly selected wallet belonging to another key; the CLI checks ownership rather than silently switching accounts.
 
-For one deployment or call, use `--wallet NAME`. When targets are omitted from `balance`, `airdrop`, or `tx list`, the CLI resolves the effective account from the selected profile and key.
+For one deployment or call, use `--wallet NAME`. For one transfer, use `--from NAME`. To clear a selection, run `thruput config unset default-wallet --profile futurenet` outside a project. Inside a project, specify [which layer to change](/cli/configuration/#global-settings-and-project-overrides).
+
+When targets are omitted from `balance`, `airdrop`, or `tx list`, the CLI resolves the effective account from the selected profile and key.
 
 ## Fund and transfer
 

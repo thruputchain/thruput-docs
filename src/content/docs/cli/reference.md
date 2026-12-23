@@ -3,6 +3,8 @@ title: Command reference
 description: Thruput CLI commands, common options, and links to task instructions.
 ---
 
+This reference covers CLI `0.50.0-rc.3`. Run `thruput --version` to check your installed version.
+
 ## First-Run Setup
 
 | Command | Purpose | Usage |
@@ -41,6 +43,7 @@ description: Thruput CLI commands, common options, and links to task instruction
 | `wallet create [--key NAME] [--name NAME]` | Derive and save an empty native account binding; Ed25519 keys only | [Create a wallet](/cli/wallets/#create-a-key-and-wallet) |
 | `wallet ls` / `wallet use NAME` | List or select a profile wallet | [Select an account](/cli/wallets/#select-an-account) |
 | `wallet rm NAME` | Remove a local binding | Does not remove onchain state |
+| `vanity wallet --key NAME --suffix TEXT` | Search offline for a base58 prefix or suffix with an existing Ed25519 key | Save the `--json` output to a file, then run `wallet create --name NAME --vanity FILE` |
 | `balance [TARGET]` | Read the native-token balance | [Funding](/cli/wallets/#fund-and-transfer) |
 | `airdrop [RECIPIENT]` | Request test funding | [Faucet](/tools/faucet/) |
 | `transfer RECIPIENT AMOUNT` | Transfer native tokens from the selected account | [Funding and transfers](/cli/wallets/#fund-and-transfer) |
@@ -86,6 +89,8 @@ description: Thruput CLI commands, common options, and links to task instruction
 | `deploy --fund minimum` | Fund a fresh deployment's balance-item deposit and code collateral; leaves no free balance and cannot include initialization | [Minimum funding](/cli/deploy-and-call/#estimate-deployment-funding) |
 | `deploy --init METHOD --init-arg VALUE` | Initialize atomically with deployment | [Initialization](/cli/deploy-and-call/#include-initialization) |
 | `deploy --artifact PATH --alias NAME` | Select an artifact and saved alias | [Deployment](/cli/deploy-and-call/#deploy-an-artifact) |
+| `vanity contract --deployer ADDRESS --artifact PATH --prefix TEXT` | Search offline for a base58 prefix or suffix for a native deployer and artifact | Save the `--json` output to a file, then use `deploy --fund AMOUNT --vanity FILE` |
+| `inspect CONTRACT [--output FILE]` | Read the deployment and its embedded spec | [Inspect a deployment](/cli/deploy-and-call/#deploy-an-artifact) |
 | `call CONTRACT METHOD [ARGS...]` | Submit a signed contract invocation | [Calls](/cli/deploy-and-call/#submit-a-call) |
 | `view CONTRACT METHOD [ARGS...]` | Run a sandboxed read without submitting | [Views](/cli/deploy-and-call/#read-without-submitting) |
 | `storage CONTRACT KEY` | Read a raw committed storage item | [Views and storage](/cli/deploy-and-call/#read-without-submitting) |
@@ -108,7 +113,8 @@ description: Thruput CLI commands, common options, and links to task instruction
 | Command | Input/output | Usage |
 | --- | --- | --- |
 | `build --bindings ts` | Contract build plus generated bindings | [Generate bindings](/cli/codegen/) |
-| `codegen ts SPEC -o FILE` | Canonical `.spec.xdr` to TypeScript; stdout if output is omitted | [Write into an app](/cli/codegen/#write-bindings-into-an-application) |
+| `codegen ts PATH` | Read a `.spec.xdr` or `.rv32a` file | [Write into an app](/cli/codegen/#write-bindings-into-an-application) |
+| `codegen ts --address CONTRACT` | Read the deployed contract's embedded spec | Write to stdout or specify `--output FILE` |
 
 ## Skills and Local Documentation
 
@@ -132,6 +138,7 @@ description: Thruput CLI commands, common options, and links to task instruction
 | --- | --- |
 | `--non-interactive` | Disable prompts and terminal UI; does not grant confirmation |
 | `--json` | Emit structured output |
+| `--address-format base58\|strkey` | Choose how to display account and contract addresses. JSON and saved addresses use base58 |
 | `--quiet` | Suppress status messages |
 | `--show-cargo-commands` | Print Cargo invocations |
 | `--offline` | Disable managed runtime downloads and skill installation/updates; does not disable RPC or Cargo traffic |

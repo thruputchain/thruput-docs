@@ -26,11 +26,20 @@ thruput codegen ts target/thruput/my_counter.spec.xdr \
   --output web/src/contracts/my-counter.ts
 ```
 
-Replace `my_counter` with your artifact's name and the output directory with your application's location. `codegen ts` accepts `.spec.xdr`, not the readable `.spec.json` or the deployable `.rv32a` file.
+Replace `my_counter` with your artifact's name and the output directory with your application's location. You can also pass the `.rv32a` file if it contains a supported spec. The readable `.spec.json` file is not a code generation input.
+
+To generate bindings from a deployed contract instead, pass its address or alias:
+
+```bash
+thruput codegen ts --address my-counter --profile local \
+  --output web/src/contracts/my-counter.ts
+```
+
+The CLI verifies the artifact and reads its embedded spec. If the spec is missing or unsupported, the output file stays unchanged.
 
 ## Keep code and deployment aligned
 
-Regenerate bindings when the contract interface changes. Use the address from the matching deployment rather than an address copied from another example.
+Regenerate bindings when the contract interface changes. When upgrading to CLI `0.50.0-rc.3`, rebuild the contract and regenerate the `.spec.xdr` file and bindings together. The binary spec has no version header.
 
 Do not edit generated files. Put application wrappers next to them so regeneration does not overwrite application logic.
 

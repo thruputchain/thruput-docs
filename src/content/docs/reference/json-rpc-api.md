@@ -5,9 +5,9 @@ description: Project Thruput native JSON-RPC methods, wire types, and error code
 
 | API property | Value |
 | --- | --- |
-| Wire format | `14.x`. Tools `0.33.0` serves `14.0.0`; `14.1.0` adds `stated.maxTxGas` and the `gasLimitTooHigh` transaction detail; `14.6.0` adds the local [block and time methods](#block-and-time-methods); `14.6.1` (tools `0.46.0`) waits for a committed `minStateBlockHeight`; `14.7.0` (tools `0.47.0`) adds `dev_setBlockTimeStep` |
+| Wire format | `14.x`. Tools `0.50.0-rc.3` serves `14.10.0`. Check [`getVersionInfo`](#getversioninfo) for the endpoint's wire version and supported methods |
 | Compatibility | Breaking wire changes increase the major version of `getVersionInfo.wireFormat`. Clients accept one major version and do not fall back |
-| Schema | [OpenRPC specification in tools 0.48.0](https://github.com/thruputchain/thruput-tools/blob/v0.48.0/crates/json-rpc/open-rpc-spec/snapshots/thruput-spec.json) for exact method signatures and field types |
+| Schema | [OpenRPC specification in tools 0.50.0-rc.3](https://github.com/thruputchain/thruput-tools/blob/v0.50.0-rc.3/crates/json-rpc/open-rpc-spec/snapshots/thruput-spec.json) for exact method signatures and field types |
 | Transport | JSON-RPC 2.0 over HTTP. For the node topology, see [Networking](/architecture/networking/) |
 
 ## Request Format
@@ -134,7 +134,7 @@ Later transactions can execute under newer rules. Usage: [Estimate deployment fu
 | Success | Scheduler admission only, not commitment or execution |
 | `transactionHash` | `sha256` of the inner `Transaction` XDR; excludes signatures |
 | `-32000` | Invalid encoding, envelope, size, or executor bound. `data.detail.reason` can be `tooManyContracts`, `contractTooLarge`, `duplicateContract`, `rv32MemoryTooLarge`, `rv32CodeTooLarge`, or `gasLimitTooHigh` (wire `14.1.0`) |
-| `-32001` | `data.reason` is `expired` (`blockExpiryHeight` at or below the tip) or `authenticationRejected` |
+| `-32001` | `data.reason` can be `expired` (`blockExpiryHeight` at or below the tip) or `authenticationRejected`. For a never-funded sender, `data.error.name` is `insufficientNativeTokens`. Fund the sender before resubmitting |
 | `data.admission` | `notAttempted`, `rejected`, or `unknown` for this attempt |
 | `-32051` or `-32050` | Admission can be unknown. Query `getTransactionStatus` with the hash before you prepare a replacement |
 | `-32053` | Retryable refusal; optional `data.retryAfterMs` |
@@ -159,6 +159,7 @@ Later transactions can execute under newer rules. Usage: [Estimate deployment fu
 | --- | --- |
 | `error.source` | `auth`, `scheduler`, `executor`, or `other` |
 | `error.code` | Signed 32-bit JSON number from `AuthErrorCode`, `SchedulerErrorCode`, or `ExecResult` |
+| `error.name` | Optional name for a scheduler or executor code, such as `insufficientNativeTokens` (wire `14.8.0` and later) |
 | `recentFailure` | Advisory `{ attemptBlockHeight, cause }`. It can describe a different attempt. It does not authorize resubmission |
 | `cause.kind` | `dbConflict` with `conflict { address, key, code }`, `contractRejected` with `contractIndex` and `code`, or `other` |
 
@@ -192,6 +193,27 @@ Indexed commitment takes priority. No negative status proves nonexecution, and a
 | `other` | Result from a newer server version |
 
 A receipt proves commitment. Only `execution.result: "return"` proves successful execution. `gasUsed` is metered work, not a fee: gas has no token cost and no refund.
+
+### `getTransactionInput`
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `transactionHash` | base58 | Transaction hash |
+
+| `status` | Response fields |
+| --- | --- |
+| `available` | `transactionHash`, `blockHeight`, and `transactionXdr` (hex of the inner `Transaction`, without signatures) |
+| `unavailable` | No other fields |
+
+The indexer serves retained inputs up to 4 MiB. An unavailable input does not rule out commitment.
+
+### `getTransaction`
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `transactionHash` | base58 | Transaction hash |
+
+**Returns:** `{ receipt, input }` from one indexer lookup (wire `14.10.0`). `receipt` is the result of [`getTransactionReceipt`](#gettransactionreceipt), including `null`. `input` is the result of [`getTransactionInput`](#gettransactioninput). If either read fails validation, the call fails.
 
 ## State Methods
 
@@ -241,6 +263,33 @@ A receipt proves commitment. Only `execution.result: "return"` proves successful
 | `signers[]` | `keyId`, `maxWeight`, and `publicKey`: `{ "scheme": "ed25519", "key": "<base58>" }` or `{ "scheme": "unknown", "schemeId": n }` |
 
 `null` does not prove that the account is absent. It does not recover the key of a pubkey-derived account.
+
+### `getContractDeployment`
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `address` | base58 | Contract address |
+
+**Returns:** `{ address, stateBlockHeight, deployment }`. `deployment` is `null` if the address has no explicit deployment at that height. Otherwise it contains `contractType`, `hash`, and `size` in bytes (zero for native code).
+
+### `getEffectiveContract`
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `address` | base58 | Invocation target |
+| `context` | string | `root` or `nested` |
+
+**Returns:** `{ address, stateBlockHeight, context, selection }`. An explicit deployment takes precedence. Only a root invocation can use the network default.
+
+`selection` is `null` if neither applies. Otherwise it contains `source` (`explicitDeployment` or `networkDefault`) and `contract` in the [deployment format](#getcontractdeployment). The lookup uses committed state and excludes deployments made within the transaction.
+
+### `getContractArtifact`
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `hash` | base58 | Contract hash |
+
+**Returns:** `{ hash, contractXdr }`. `contractXdr` is the complete hex-encoded `Contract` XDR, including the type tag and padding. To check whether an address uses this code, read its [deployment](#getcontractdeployment).
 
 ## Simulation Methods
 
@@ -344,11 +393,14 @@ Event identity is `transactionHash` plus `sequenceNumber`. Usage: [Read events](
   "txsHash": "<base58>",
   "storageHash": "<base58>",
   "eventsHash": "<base58>",
+  "outboundHash": "<base58>",
   "prevBlockHash": "<base58>",
   "proposalTxsHash": "<base58>",
   "upgrades": ["0x..."]
 }
 ```
+
+From wire `14.9.0`, `outboundHash` covers the block's outbound messages. Include it when verifying `blockHash`.
 
 An unavailable or corrupt index returns an error, not `null`. The index can lag behind `getChainTip`.
 
@@ -415,7 +467,9 @@ Local node only. **Parameters:** None. **Returns:** `{ "count": "0" }`, the loca
 
 ## Block and Time Methods
 
-Local node only, in every block driver mode. Timepoints are Unix nanoseconds, the value contracts read with `get_block_timepoint()`. After a time change, later blocks continue from the new time. A timepoint earlier than the chain tip's returns `-32602`. For usage, see [Control blocks and time](/cli/local-node/#control-blocks-and-time).
+Local node only, in every block driver mode. These methods require wire `14.6.0` or later, except `dev_setBlockTimeStep`, which requires `14.7.0` or later.
+
+Timepoints are Unix nanoseconds, the value contracts read with `get_block_timepoint()`. After a time change, later blocks continue from the new time. A timepoint earlier than the chain tip's returns `-32602`. For usage, see [Control blocks and time](/cli/local-node/#control-blocks-and-time).
 
 ### `dev_produceBlock`
 
@@ -492,8 +546,8 @@ A request that runs past its deadline returns `-32051`, and its outcome may be u
 | `getVersionInfo`, `getNetworkInfo`, `getServerLimits` | Always |
 | `sendTransaction` | Scheduler |
 | `getTransactionStatus` | Scheduler and indexer |
-| `getTransactionReceipt`, `getEvents`, `getTransactionsByRootAddress`, `getBlockByHeight`, `getTransactionsByBlock` | Indexer |
-| `getChainTip`, `getChainConfig`, `getBalance`, `getStorage`, `getRegisteredAuth` | State database |
+| `getTransactionReceipt`, `getTransactionInput`, `getTransaction`, `getEvents`, `getTransactionsByRootAddress`, `getBlockByHeight`, `getTransactionsByBlock` | Indexer |
+| `getChainTip`, `getChainConfig`, `getBalance`, `getStorage`, `getRegisteredAuth`, `getContractDeployment`, `getEffectiveContract`, `getContractArtifact` | State database |
 | `simulateInvocation`, `simulateInvocations` | Simulation backend |
 | `faucet_requestAirdrop` | Hosted faucet, or local node funding |
 | `dev_fundAccount` | Local node funding |
@@ -510,9 +564,10 @@ Standard JSON-RPC 2.0 errors also apply, including `-32601` for unregistered met
 | --- | --- | --- |
 | `-32602` | `invalidParams`, `invalidCursor` | Invalid named request or continuation token; optional `reason` and JSON-pointer `path` |
 | `-32000` | `transactionInvalid` | Invalid transaction framing, envelope, or executor bound |
-| `-32001` | `transactionRejected` | Expiry or scheduler authentication refusal for this attempt |
+| `-32001` | `transactionRejected` | Expiry, authentication failure, or insufficient native tokens for this attempt |
 | `-32012` | `stateHeightUnavailable` | Simulation snapshot below the requested floor |
 | `-32013` | `historyUnavailable` | Required history cannot be served |
+| `-32014` | `contractArtifactUnavailable` | The node cannot serve the artifact for the requested hash |
 | `-32030` | `fundingAttemptStopped` | Funding service stopped this attempt |
 | `-32031` | `localFundingUnresolved` | Local funding has signed evidence without a resolved outcome |
 | `-32050` | `backendUnavailable` | Required backend is unavailable |

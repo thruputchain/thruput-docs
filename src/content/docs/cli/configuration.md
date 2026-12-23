@@ -94,7 +94,7 @@ thruput config set default-key alice --profile futurenet --project
 thruput config unset default-key --profile futurenet --project
 ```
 
-The second command removes the project override and reveals any inherited value. The editable fields are `network`, `rpc-url`, `network-hash`, and `default-key`. Use [wallet commands](/cli/wallets/) to select wallets and deployment commands to create contract aliases.
+The second command removes the project override and reveals any inherited value. The editable profile fields are `network`, `rpc-url`, `network-hash`, `default-key`, and `default-wallet`. Use [wallet commands](/cli/wallets/) to select wallets and deployment commands to create contract aliases.
 
 ## Add another endpoint
 
