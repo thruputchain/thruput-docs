@@ -205,7 +205,7 @@ A receipt proves commitment. Only `execution.result: "return"` proves successful
 | `available` | `transactionHash`, `blockHeight`, and `transactionXdr` (hex of the inner `Transaction`, without signatures) |
 | `unavailable` | No other fields |
 
-The indexer serves retained inputs up to 4 MiB. An unavailable input does not rule out commitment.
+An `unavailable` input does not rule out commitment. If the retained `Transaction` XDR exceeds 4 MiB, the node returns `-32050` (`backendUnavailable`) instead of `unavailable`.
 
 ### `getTransaction`
 
@@ -214,6 +214,8 @@ The indexer serves retained inputs up to 4 MiB. An unavailable input does not ru
 | `transactionHash` | base58 | Transaction hash |
 
 **Returns:** `{ receipt, input }` from one indexer lookup (wire `14.10.0`). `receipt` is the result of [`getTransactionReceipt`](#gettransactionreceipt), including `null`. `input` is the result of [`getTransactionInput`](#gettransactioninput). If either read fails validation, the call fails.
+
+If the input exceeds 4 MiB, the whole call fails with `-32050`. Use `getTransactionReceipt` to read the receipt separately.
 
 ## State Methods
 
