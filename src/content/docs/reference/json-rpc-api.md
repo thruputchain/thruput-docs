@@ -134,7 +134,7 @@ Later transactions can execute under newer rules. Usage: [Estimate deployment fu
 | Success | Scheduler admission only, not commitment or execution |
 | `transactionHash` | `sha256` of the inner `Transaction` XDR; excludes signatures |
 | `-32000` | Invalid encoding, envelope, size, or executor bound. `data.detail.reason` can be `tooManyContracts`, `contractTooLarge`, `duplicateContract`, `rv32MemoryTooLarge`, `rv32CodeTooLarge`, or `gasLimitTooHigh` (wire `14.1.0`) |
-| `-32001` | `data.reason` can be `expired` (`blockExpiryHeight` at or below the tip) or `authenticationRejected`. For a never-funded sender, `data.error.name` is `insufficientNativeTokens`. Fund the sender before resubmitting |
+| `-32001` | `data.reason` can be `expired` (`blockExpiryHeight` at or below the tip) or `authenticationRejected`. Tools `0.50.0-rc.1` and later reject a never-funded sender at submission with `data.error.name` set to `insufficientNativeTokens`. Fund the sender before resubmitting |
 | `data.admission` | `notAttempted`, `rejected`, or `unknown` for this attempt |
 | `-32051` or `-32050` | Admission can be unknown. Query `getTransactionStatus` with the hash before you prepare a replacement |
 | `-32053` | Retryable refusal; optional `data.retryAfterMs` |

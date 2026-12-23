@@ -44,7 +44,14 @@ thruput toolchain which
 
 The managed Linux builds support x86-64 and ARM64, require glibc 2.38 or later, and include jemalloc and Snappy through static linking. The managed Mac build requires Apple silicon and macOS 26 or later.
 
-If you pinned a runtime, select the version that matches your CLI. For CLI `0.48.0`, run `thruput toolchain use 0.1.37`. For the `0.50.0-rc.3` release candidate, run `thruput toolchain use 0.1.38-rc.5`.
+If you pinned a runtime, select the version that matches your CLI. For CLI `0.48.0`, run `thruput toolchain use 0.1.37`.
+
+To try the `0.50.0-rc.3` release candidate locally, install it and select its matching runtime:
+
+```bash
+cargo install thruput --version 0.50.0-rc.3 --locked
+thruput toolchain use 0.1.38-rc.5
+```
 
 These commands manage the local-node runtime. Rust is managed through `rustup`, and the CLI is installed separately as shown above. You do not need a local node to use Futurenet.
 

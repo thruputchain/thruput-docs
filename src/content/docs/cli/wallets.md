@@ -60,7 +60,9 @@ thruput balance alice --profile futurenet
 
 A profile's `default-key` can override the global key. Inspect it with `thruput config get futurenet --sources`. Selecting a key does not replace an explicitly selected wallet belonging to another key; the CLI checks ownership rather than silently switching accounts.
 
-For one deployment or call, use `--wallet NAME`. For one transfer, use `--from NAME`. To clear a selection, run `thruput config unset default-wallet --profile futurenet` outside a project. Inside a project, specify [which layer to change](/cli/configuration/#global-settings-and-project-overrides).
+For one deployment or call, use `--wallet NAME`. For one transfer, use `--from NAME`.
+
+With CLI `0.50.0-rc.1` or later, run `thruput config unset default-wallet --profile futurenet` outside a project to clear the selection. Inside a project, specify [which layer to change](/cli/configuration/#global-settings-and-project-overrides).
 
 When targets are omitted from `balance`, `airdrop`, or `tx list`, the CLI resolves the effective account from the selected profile and key.
 

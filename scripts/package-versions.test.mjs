@@ -36,7 +36,15 @@ test('version conflicts include two-part mentions', () => {
   assert.equal(conflicts(page('@thruputchain/react 0.7 and @thruputchain/react 0.8')).length, 1);
 });
 
-test('docs pin one version of each @thruputchain package', () => {
-  const texts = [...pages(join(root, 'src/content/docs'))].map(page => [relative(root, page), readFileSync(page, 'utf8')]);
+test('docs pin one version of each @thruputchain package outside the CLI release candidate', () => {
+  // The 0.50.0-rc.3 counter-app template uses newer packages than Futurenet.
+  const candidate = 'npm install --save-exact @thruputchain/client@0.33.0 @thruputchain/protocol@0.23.0 @thruputchain/contract-spec@0.23.0';
+  const texts = [...pages(join(root, 'src/content/docs'))].map(page => {
+    const path = relative(root, page);
+    const text = readFileSync(page, 'utf8');
+    if (path !== 'src/content/docs/cli/codegen.md') return [path, text];
+    assert.ok(text.includes(candidate), 'Check the CLI release candidate against the counter-app template');
+    return [path, text.replace(candidate, '')];
+  });
   assert.deepEqual(conflicts(texts), [], 'Pages pin different versions of the same package');
 });

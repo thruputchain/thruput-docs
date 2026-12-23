@@ -5,7 +5,13 @@ description: Generate typed application bindings from a built contract's canonic
 
 Generate bindings from the same contract build you deploy. Bindings provide method descriptors, argument types, result decoders, and declared event and error types.
 
-Use the [current Thruput CLI](/cli/install/) and the [public `@thruputchain` packages](/typescript/setup/) together. The generator emits imports from those packages.
+For Futurenet, use the versions in [Install the CLI](/cli/install/) and [Package setup](/typescript/setup/).
+
+If you upgrade an existing project to CLI `0.50.0-rc.3`, update its Rust SDK dependencies to `0.68.0-rc.5` in `Cargo.toml` before rebuilding. In the application directory, install the packages that match this release candidate:
+
+```bash
+npm install --save-exact @thruputchain/client@0.33.0 @thruputchain/protocol@0.23.0 @thruputchain/contract-spec@0.23.0
+```
 
 ## Generate during a build
 
@@ -39,7 +45,7 @@ The CLI verifies the artifact and reads its embedded spec. If the spec is missin
 
 ## Keep code and deployment aligned
 
-Regenerate bindings when the contract interface changes. When upgrading to CLI `0.50.0-rc.3`, rebuild the contract and regenerate the `.spec.xdr` file and bindings together. The binary spec has no version header.
+Regenerate bindings when the contract interface changes. After an SDK upgrade, rebuild the contract and regenerate the `.spec.xdr` file and bindings together. The binary spec has no version header.
 
 Do not edit generated files. Put application wrappers next to them so regeneration does not overwrite application logic.
 
