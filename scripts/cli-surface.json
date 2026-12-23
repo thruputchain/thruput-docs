@@ -1,5 +1,5 @@
 {
-  "cli": "thruput 0.48.0 (commit 78e09ba6)",
+  "cli": "thruput 0.50.0-rc.3 (commit 4146eb09)",
   "commands": {
     "": {
       "subcommands": {
@@ -14,6 +14,7 @@
         "build": [],
         "test": [],
         "deploy": [],
+        "vanity": [],
         "call": [],
         "transfer": [],
         "airdrop": [],
@@ -32,6 +33,7 @@
         "completion": []
       },
       "flags": [
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -44,11 +46,14 @@
         "-h",
         "-q"
       ],
-      "values": []
+      "values": [
+        "--address-format"
+      ]
     },
     "new": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -62,6 +67,7 @@
         "-q"
       ],
       "values": [
+        "--address-format",
         "--path",
         "--template"
       ]
@@ -74,6 +80,7 @@
         "show": []
       },
       "flags": [
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -84,7 +91,9 @@
         "-h",
         "-q"
       ],
-      "values": []
+      "values": [
+        "--address-format"
+      ]
     },
     "docs": {
       "subcommands": {
@@ -93,6 +102,7 @@
         "stop": []
       },
       "flags": [
+        "--address-format",
         "--background",
         "--dir",
         "--foreground",
@@ -108,6 +118,7 @@
         "-q"
       ],
       "values": [
+        "--address-format",
         "--dir",
         "--port"
       ]
@@ -122,6 +133,7 @@
         ]
       },
       "flags": [
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -132,11 +144,14 @@
         "-h",
         "-q"
       ],
-      "values": []
+      "values": [
+        "--address-format"
+      ]
     },
     "init": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--generate-key",
         "--help",
         "--json",
@@ -148,11 +163,14 @@
         "-h",
         "-q"
       ],
-      "values": []
+      "values": [
+        "--address-format"
+      ]
     },
     "status": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -165,6 +183,7 @@
         "-q"
       ],
       "values": [
+        "--address-format",
         "--profile"
       ]
     },
@@ -179,6 +198,7 @@
         "use": []
       },
       "flags": [
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -189,7 +209,9 @@
         "-h",
         "-q"
       ],
-      "values": []
+      "values": [
+        "--address-format"
+      ]
     },
     "toolchain": {
       "subcommands": {
@@ -202,6 +224,7 @@
         "which": []
       },
       "flags": [
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -212,11 +235,14 @@
         "-h",
         "-q"
       ],
-      "values": []
+      "values": [
+        "--address-format"
+      ]
     },
     "build": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--bindings",
         "--help",
         "--json",
@@ -236,6 +262,7 @@
         "-v"
       ],
       "values": [
+        "--address-format",
         "--bindings",
         "--package",
         "--profile",
@@ -247,6 +274,7 @@
     "test": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--fail-fast",
         "--help",
         "--hog-devnode-version",
@@ -278,6 +306,7 @@
         "-v"
       ],
       "values": [
+        "--address-format",
         "--hog-devnode-version",
         "--hogd-protocol",
         "--match-test",
@@ -294,6 +323,7 @@
     "deploy": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--alias",
         "--artifact",
         "--dry-run",
@@ -315,6 +345,7 @@
         "--runtime-manifest",
         "--show-cargo-commands",
         "--target-dir",
+        "--vanity",
         "--wallet",
         "--yes",
         "-f",
@@ -324,6 +355,7 @@
         "-y"
       ],
       "values": [
+        "--address-format",
         "--alias",
         "--artifact",
         "--fund",
@@ -335,13 +367,36 @@
         "--rpc-url",
         "--runtime-manifest",
         "--target-dir",
+        "--vanity",
         "--wallet",
         "-p"
+      ]
+    },
+    "vanity": {
+      "subcommands": {
+        "wallet": [],
+        "contract": []
+      },
+      "flags": [
+        "--address-format",
+        "--help",
+        "--json",
+        "--no-ui",
+        "--non-interactive",
+        "--offline",
+        "--quiet",
+        "--show-cargo-commands",
+        "-h",
+        "-q"
+      ],
+      "values": [
+        "--address-format"
       ]
     },
     "call": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--dry-run",
         "--force",
         "--gas-limit",
@@ -366,6 +421,7 @@
         "-y"
       ],
       "values": [
+        "--address-format",
         "--gas-limit",
         "--package",
         "--profile",
@@ -379,6 +435,7 @@
     "transfer": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--dry-run",
         "--force",
         "--from",
@@ -399,6 +456,7 @@
         "-y"
       ],
       "values": [
+        "--address-format",
         "--from",
         "--profile",
         "--rpc-url",
@@ -408,6 +466,7 @@
     "airdrop": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--amount",
         "--dry-run",
         "--force",
@@ -428,6 +487,7 @@
         "-y"
       ],
       "values": [
+        "--address-format",
         "--amount",
         "--profile",
         "--rpc-url",
@@ -437,6 +497,7 @@
     "balance": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -451,6 +512,7 @@
         "-q"
       ],
       "values": [
+        "--address-format",
         "--profile",
         "--rpc-url",
         "--runtime-manifest"
@@ -459,6 +521,7 @@
     "view": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--calldata",
         "--from",
         "--help",
@@ -478,6 +541,7 @@
         "-q"
       ],
       "values": [
+        "--address-format",
         "--calldata",
         "--from",
         "--package",
@@ -491,6 +555,7 @@
     "storage": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -505,6 +570,7 @@
         "-q"
       ],
       "values": [
+        "--address-format",
         "--profile",
         "--rpc-url",
         "--runtime-manifest"
@@ -513,6 +579,7 @@
     "inspect": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -528,6 +595,7 @@
         "-q"
       ],
       "values": [
+        "--address-format",
         "--output",
         "--profile",
         "--rpc-url",
@@ -537,6 +605,7 @@
     "node": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--allow-origin",
         "--block-driver",
         "--block-interval-ms",
@@ -570,6 +639,7 @@
         "-v"
       ],
       "values": [
+        "--address-format",
         "--allow-origin",
         "--block-driver",
         "--block-interval-ms",
@@ -597,6 +667,7 @@
         "restore": []
       },
       "flags": [
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -607,7 +678,9 @@
         "-h",
         "-q"
       ],
-      "values": []
+      "values": [
+        "--address-format"
+      ]
     },
     "keys": {
       "subcommands": {
@@ -621,6 +694,7 @@
         "rm": []
       },
       "flags": [
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -631,7 +705,9 @@
         "-h",
         "-q"
       ],
-      "values": []
+      "values": [
+        "--address-format"
+      ]
     },
     "wallet": {
       "subcommands": {
@@ -643,6 +719,7 @@
         "rm": []
       },
       "flags": [
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -653,13 +730,16 @@
         "-h",
         "-q"
       ],
-      "values": []
+      "values": [
+        "--address-format"
+      ]
     },
     "codegen": {
       "subcommands": {
         "ts": []
       },
       "flags": [
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -670,7 +750,9 @@
         "-h",
         "-q"
       ],
-      "values": []
+      "values": [
+        "--address-format"
+      ]
     },
     "tx": {
       "subcommands": {
@@ -680,6 +762,7 @@
         ]
       },
       "flags": [
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -690,7 +773,9 @@
         "-h",
         "-q"
       ],
-      "values": []
+      "values": [
+        "--address-format"
+      ]
     },
     "events": {
       "subcommands": {
@@ -699,6 +784,7 @@
         ]
       },
       "flags": [
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -709,13 +795,16 @@
         "-h",
         "-q"
       ],
-      "values": []
+      "values": [
+        "--address-format"
+      ]
     },
     "token": {
       "subcommands": {
         "transfers": []
       },
       "flags": [
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -726,11 +815,14 @@
         "-h",
         "-q"
       ],
-      "values": []
+      "values": [
+        "--address-format"
+      ]
     },
     "completion": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -741,11 +833,14 @@
         "-h",
         "-q"
       ],
-      "values": []
+      "values": [
+        "--address-format"
+      ]
     },
     "templates list": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -756,11 +851,14 @@
         "-h",
         "-q"
       ],
-      "values": []
+      "values": [
+        "--address-format"
+      ]
     },
     "templates show": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -771,11 +869,14 @@
         "-h",
         "-q"
       ],
-      "values": []
+      "values": [
+        "--address-format"
+      ]
     },
     "docs export": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--dir",
         "--help",
         "--json",
@@ -789,6 +890,7 @@
         "-q"
       ],
       "values": [
+        "--address-format",
         "--dir",
         "--output"
       ]
@@ -796,6 +898,7 @@
     "docs status": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -806,11 +909,14 @@
         "-h",
         "-q"
       ],
-      "values": []
+      "values": [
+        "--address-format"
+      ]
     },
     "docs stop": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -821,11 +927,14 @@
         "-h",
         "-q"
       ],
-      "values": []
+      "values": [
+        "--address-format"
+      ]
     },
     "skill install": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--agent",
         "--global",
         "--help",
@@ -841,12 +950,14 @@
         "-y"
       ],
       "values": [
+        "--address-format",
         "--agent"
       ]
     },
     "skill update": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--global",
         "--help",
         "--json",
@@ -860,11 +971,14 @@
         "-q",
         "-y"
       ],
-      "values": []
+      "values": [
+        "--address-format"
+      ]
     },
     "skill show": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--global",
         "--help",
         "--json",
@@ -876,11 +990,14 @@
         "-h",
         "-q"
       ],
-      "values": []
+      "values": [
+        "--address-format"
+      ]
     },
     "skill list": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--global",
         "--help",
         "--json",
@@ -892,11 +1009,14 @@
         "-h",
         "-q"
       ],
-      "values": []
+      "values": [
+        "--address-format"
+      ]
     },
     "config get": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -908,11 +1028,14 @@
         "-h",
         "-q"
       ],
-      "values": []
+      "values": [
+        "--address-format"
+      ]
     },
     "config profiles": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -923,11 +1046,14 @@
         "-h",
         "-q"
       ],
-      "values": []
+      "values": [
+        "--address-format"
+      ]
     },
     "config new": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--default-key",
         "--global",
         "--help",
@@ -946,6 +1072,7 @@
         "-q"
       ],
       "values": [
+        "--address-format",
         "--default-key",
         "--network",
         "--network-hash",
@@ -955,6 +1082,7 @@
     "config rm": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--force",
         "--global",
         "--help",
@@ -971,11 +1099,14 @@
         "-q",
         "-y"
       ],
-      "values": []
+      "values": [
+        "--address-format"
+      ]
     },
     "config set": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--global",
         "--help",
         "--json",
@@ -990,12 +1121,14 @@
         "-q"
       ],
       "values": [
+        "--address-format",
         "--profile"
       ]
     },
     "config unset": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--global",
         "--help",
         "--json",
@@ -1010,12 +1143,14 @@
         "-q"
       ],
       "values": [
+        "--address-format",
         "--profile"
       ]
     },
     "config use": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--global",
         "--help",
         "--json",
@@ -1028,11 +1163,14 @@
         "-h",
         "-q"
       ],
-      "values": []
+      "values": [
+        "--address-format"
+      ]
     },
     "toolchain install": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -1043,11 +1181,14 @@
         "-h",
         "-q"
       ],
-      "values": []
+      "values": [
+        "--address-format"
+      ]
     },
     "toolchain list": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -1058,11 +1199,14 @@
         "-h",
         "-q"
       ],
-      "values": []
+      "values": [
+        "--address-format"
+      ]
     },
     "toolchain use": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -1073,11 +1217,14 @@
         "-h",
         "-q"
       ],
-      "values": []
+      "values": [
+        "--address-format"
+      ]
     },
     "toolchain clean": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -1088,11 +1235,14 @@
         "-h",
         "-q"
       ],
-      "values": []
+      "values": [
+        "--address-format"
+      ]
     },
     "toolchain which": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -1103,11 +1253,74 @@
         "-h",
         "-q"
       ],
-      "values": []
+      "values": [
+        "--address-format"
+      ]
+    },
+    "vanity wallet": {
+      "subcommands": {},
+      "flags": [
+        "--address-format",
+        "--help",
+        "--ignore-case",
+        "--json",
+        "--key",
+        "--max-attempts",
+        "--no-ui",
+        "--non-interactive",
+        "--offline",
+        "--prefix",
+        "--quiet",
+        "--show-cargo-commands",
+        "--suffix",
+        "--threads",
+        "-h",
+        "-q"
+      ],
+      "values": [
+        "--address-format",
+        "--key",
+        "--max-attempts",
+        "--prefix",
+        "--suffix",
+        "--threads"
+      ]
+    },
+    "vanity contract": {
+      "subcommands": {},
+      "flags": [
+        "--address-format",
+        "--artifact",
+        "--deployer",
+        "--help",
+        "--ignore-case",
+        "--json",
+        "--max-attempts",
+        "--no-ui",
+        "--non-interactive",
+        "--offline",
+        "--prefix",
+        "--quiet",
+        "--show-cargo-commands",
+        "--suffix",
+        "--threads",
+        "-h",
+        "-q"
+      ],
+      "values": [
+        "--address-format",
+        "--artifact",
+        "--deployer",
+        "--max-attempts",
+        "--prefix",
+        "--suffix",
+        "--threads"
+      ]
     },
     "chain dump": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--data-dir",
         "--force",
         "--help",
@@ -1125,6 +1338,7 @@
         "-y"
       ],
       "values": [
+        "--address-format",
         "--data-dir",
         "--output"
       ]
@@ -1132,6 +1346,7 @@
     "chain restore": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--data-dir",
         "--force",
         "--help",
@@ -1149,6 +1364,7 @@
         "-y"
       ],
       "values": [
+        "--address-format",
         "--data-dir",
         "--input"
       ]
@@ -1156,6 +1372,7 @@
     "keys generate": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -1168,12 +1385,14 @@
         "-q"
       ],
       "values": [
+        "--address-format",
         "--scheme"
       ]
     },
     "keys import": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -1184,11 +1403,14 @@
         "-h",
         "-q"
       ],
-      "values": []
+      "values": [
+        "--address-format"
+      ]
     },
     "keys ls": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -1199,11 +1421,14 @@
         "-h",
         "-q"
       ],
-      "values": []
+      "values": [
+        "--address-format"
+      ]
     },
     "keys export": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--force",
         "--format",
         "--help",
@@ -1220,12 +1445,14 @@
         "-y"
       ],
       "values": [
+        "--address-format",
         "--format"
       ]
     },
     "keys use": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -1236,11 +1463,14 @@
         "-h",
         "-q"
       ],
-      "values": []
+      "values": [
+        "--address-format"
+      ]
     },
     "keys rm": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--force",
         "--help",
         "--json",
@@ -1255,11 +1485,14 @@
         "-q",
         "-y"
       ],
-      "values": []
+      "values": [
+        "--address-format"
+      ]
     },
     "wallet ls": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -1272,12 +1505,14 @@
         "-q"
       ],
       "values": [
+        "--address-format",
         "--profile"
       ]
     },
     "wallet use": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -1290,12 +1525,14 @@
         "-q"
       ],
       "values": [
+        "--address-format",
         "--profile"
       ]
     },
     "wallet create": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--dry-run",
         "--force",
         "--help",
@@ -1311,6 +1548,7 @@
         "--rpc-url",
         "--runtime-manifest",
         "--show-cargo-commands",
+        "--vanity",
         "--yes",
         "-f",
         "-h",
@@ -1318,17 +1556,20 @@
         "-y"
       ],
       "values": [
+        "--address-format",
         "--key",
         "--name",
         "--prefund",
         "--profile",
         "--rpc-url",
-        "--runtime-manifest"
+        "--runtime-manifest",
+        "--vanity"
       ]
     },
     "wallet rm": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--force",
         "--help",
         "--json",
@@ -1345,6 +1586,7 @@
         "-y"
       ],
       "values": [
+        "--address-format",
         "--profile"
       ]
     },
@@ -1352,6 +1594,7 @@
       "subcommands": {},
       "flags": [
         "--address",
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -1368,6 +1611,7 @@
       ],
       "values": [
         "--address",
+        "--address-format",
         "--output",
         "--profile",
         "--rpc-url",
@@ -1377,6 +1621,7 @@
     "tx show": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--help",
         "--json",
         "--no-ui",
@@ -1391,6 +1636,7 @@
         "-q"
       ],
       "values": [
+        "--address-format",
         "--profile",
         "--rpc-url",
         "--runtime-manifest"
@@ -1399,6 +1645,7 @@
     "tx list": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--cursor",
         "--help",
         "--json",
@@ -1415,6 +1662,7 @@
         "-q"
       ],
       "values": [
+        "--address-format",
         "--cursor",
         "--limit",
         "--profile",
@@ -1425,6 +1673,7 @@
     "events list": {
       "subcommands": {},
       "flags": [
+        "--address-format",
         "--cursor",
         "--event",
         "--help",
@@ -1446,6 +1695,7 @@
         "-q"
       ],
       "values": [
+        "--address-format",
         "--cursor",
         "--event",
         "--limit",
@@ -1462,6 +1712,7 @@
       "subcommands": {},
       "flags": [
         "--account",
+        "--address-format",
         "--cursor",
         "--from",
         "--help",
@@ -1481,6 +1732,7 @@
       ],
       "values": [
         "--account",
+        "--address-format",
         "--cursor",
         "--from",
         "--limit",

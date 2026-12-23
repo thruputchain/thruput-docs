@@ -42,9 +42,21 @@ thruput toolchain which
 
 `list` shows the runtime catalog and installed versions. `install` downloads and verifies the selected runtime bundle. `which` shows the selected binary's path.
 
-CLI 0.48.0 uses hog-devnode 0.1.37. The managed Linux builds support x86-64 and ARM64, require glibc 2.38 or later, and include jemalloc and Snappy through static linking. The managed Mac build requires Apple silicon and macOS 26 or later.
+The managed Linux builds support x86-64 and ARM64, require glibc 2.38 or later, and include jemalloc and Snappy through static linking. The managed Mac build requires Apple silicon and macOS 26 or later.
 
-If you previously pinned an older runtime, select the matching one with `thruput toolchain use 0.1.37`.
+If you pinned a runtime, select the version that matches your CLI:
+
+| CLI | Command |
+| --- | --- |
+| `0.48.0` | `thruput toolchain use 0.1.37` |
+| `0.49.1` | `thruput toolchain use 0.1.38-rc.2` |
+
+To try the `0.50.0-rc.3` release candidate locally, install it and select its matching runtime:
+
+```bash
+cargo install thruput --version 0.50.0-rc.3 --locked
+thruput toolchain use 0.1.38-rc.5
+```
 
 These commands manage the local-node runtime. Rust is managed through `rustup`, and the CLI is installed separately as shown above. You do not need a local node to use Futurenet.
 

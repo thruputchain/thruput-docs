@@ -16,7 +16,7 @@ thruput wallet create --key alice --profile futurenet
 
 Confirm wallet creation. The CLI derives a native account and saves its address, owner, and account nonce. It does not deploy a wallet contract or request funds.
 
-An ordinary stored key can also use its native account without a saved binding. Saving a binding is useful when you want a name for selection and inspection. Existing legacy wallet bindings keep their original account identity and transaction format.
+In CLI `0.50.0-rc.3`, saving a binding does not select it. Without a selected wallet, transfers, calls, and deployments use the signing key's native account with nonce zero. Existing legacy wallet bindings keep their original account identity and transaction format.
 
 ### ML-DSA-65 keys
 
@@ -46,8 +46,8 @@ Keys live under `${XDG_CONFIG_HOME:-$HOME/.config}/thruput/keys/`. Wallet bindin
 
 Address inputs accept base58 or a checksummed Thruput `Z` StrKey for native wallets
 and deployed contracts. Stellar C addresses are rejected. Z does not distinguish
-local, test, and production networks; select the intended profile. Reports and
-saved public configuration use base58. G public keys identify Ed25519 signers,
+local, test, and production networks; select the intended profile.
+G public keys identify Ed25519 signers,
 not Thruput wallet addresses; S seeds remain valid for explicit key import.
 
 ## Select an account
@@ -60,7 +60,11 @@ thruput balance alice --profile futurenet
 
 A profile's `default-key` can override the global key. Inspect it with `thruput config get futurenet --sources`. Selecting a key does not replace an explicitly selected wallet belonging to another key; the CLI checks ownership rather than silently switching accounts.
 
-For one deployment or call, use `--wallet NAME`. When targets are omitted from `balance`, `airdrop`, or `tx list`, the CLI resolves the effective account from the selected profile and key.
+For one deployment or call, use `--wallet NAME`. For one transfer, use `--from NAME`.
+
+With CLI `0.50.0-rc.1` or later, run `thruput config unset default-wallet --profile futurenet` outside a project to clear the selection. Inside a project, specify [which layer to change](/cli/configuration/#global-settings-and-project-overrides).
+
+When targets are omitted from `balance`, `airdrop`, or `tx list`, the CLI resolves the effective account from the selected profile and key.
 
 ## Fund and transfer
 

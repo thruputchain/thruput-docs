@@ -45,6 +45,8 @@ Numeric `--fund` transfers exactly that many native tokens from the sender to th
 
 At a workspace root, use `-p PACKAGE`. Use `--artifact PATH` to select an artifact directly and `--alias NAME` when you want a specific alias.
 
+Run `thruput inspect my-counter --profile futurenet` to read the current deployment and its embedded spec from the node. Add `--output counter.spec.json` to save just the spec. This requires a supported embedded spec and replaces the file if it exists.
+
 ## Include initialization
 
 For a new deployment that initializes the counter in the same transaction, use this instead:
@@ -99,4 +101,4 @@ Keep the transaction hash and original network if submission or receipt observat
 thruput tx show TX_HASH --profile futurenet
 ```
 
-A timeout or `unknown` status does not prove that the transaction failed. Repeating a deployment creates a new nonce and predicted address. Inspect the original transaction before deciding to submit a new operation. See [Inspect transactions and events](/cli/transactions/).
+A timeout or `unknown` status does not prove that the transaction failed. Repeating a deployment changes the predicted address unless you reuse the same `--vanity` match file. Inspect the original transaction before deciding to submit a new operation. See [Inspect transactions and events](/cli/transactions/).
